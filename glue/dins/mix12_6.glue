@@ -1,0 +1,22 @@
+(module dins.mix12_6
+    (export mix12_6)
+
+    (import components.din6)
+    (import components.terminal)
+    (import dins.mix12_6.markings)
+
+    (def light (:halo "#457B7B" :rim "#53A3A3" :core "#90FEFE"))
+
+    (def input-block (terminal 6 8.35))
+
+    (def (inputs x)
+        (place-part :solid input-block :x x :y 34.5 :z 7.35))
+
+    (def mix12_6
+        (assemble-parts
+            (din6 110 light upper-print face-print lower-print)
+            (inputs -36.3) (inputs -4.3) (inputs 27.7)
+            (din6-row 6 -46.3 -34.5 7.45 true 8.25)
+            (place-part :solid (terminal 4 8.25)
+                :x 41.22 :y -34.5 :z 7.45 :reverse true)))
+)
