@@ -1,0 +1,22 @@
+(module dins.led12
+    (export led12)
+
+    (import components.din6)
+    (import components.terminal)
+    (import dins.led12.markings)
+
+    (def light (:halo "#4A4A63" :rim "#4F507C" :core "#688DF2"))
+
+    (def (pwm-row x y z reversed)
+        (def (group offset)
+            (din6-row 3 (+ x offset) y z reversed 8.25))
+        (assemble-parts (group 0) (group 38)))
+
+    (def led12
+        (assemble-parts
+            (din6 110 light upper-print face-print lower-print)
+            (pwm-row -46.26261 34.5 7.44296 false)
+            (pwm-row -46.3 -34.5 7.45 true)
+            (place-part :solid (terminal 4 8.25)
+                :x 41.22 :y -34.5 :z 7.45 :reverse true)))
+)

@@ -36,8 +36,9 @@
         (def pair (terminal 2 neck))
         (def (slot i)
             (place-part :solid pair :x (+ first-x (* i 12)) :y y :z z :reverse reversed))
-        (def five (assemble-parts (slot 0) (slot 1) (slot 2) (slot 3) (slot 4)))
-        (if (== count 5) five
-            (if (== count 6) (assemble-parts five (slot 5))
-                (error invalid-row-size count))))
+        (def three (assemble-parts (slot 0) (slot 1) (slot 2)))
+        (if (== count 3) three
+            (if (== count 5) (assemble-parts three (slot 3) (slot 4))
+                (if (== count 6) (assemble-parts three (slot 3) (slot 4) (slot 5))
+                    (error invalid-row-size count)))))
 )

@@ -4,10 +4,12 @@
     (import dins.dim12)
     (import dins.relay12)
     (import dins.hub4)
+    (import dins.led12)
 
     (def models (
         (:name "DIM12" :solid dim12)
         (:name "Relay12" :solid relay12)
         (:name "Hub4" :solid hub4)
+        (:name "LED12" :solid led12)
     ))
 )
