@@ -8,7 +8,6 @@
     (def models (
         (:name "DIM12" :solid dim12)
         (:name "Relay12" :solid relay12)
-        (:name "HUB4" :solid hub4)
-        (:name "HUB4-IO" :solid hub4-io)
+        (:name "Hub4" :solid hub4)
     ))
 )
