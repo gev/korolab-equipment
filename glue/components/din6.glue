@@ -1,0 +1,43 @@
+(module components.din6
+    (export din6 din6-with-panel din6-row)
+
+    (import components.terminal)
+
+    (def dark "#282727")
+    (def bevel "#938F90")
+
+    (def (din6-with-panel panel width light upper center lower)
+        (def right (- width 8.5))
+        (def (strip color top bottom)
+            (list color ((8.5 top) (list right top) (list right bottom) (8.5 bottom))))
+        (def indicator (
+            (strip light.halo 16.9 22.9)
+            (strip light.rim 18.4 21.4)
+            (strip light.core 18.9 20.9)))
+        (extrude-x :width width :color "#414042"
+            :profile (
+                (edge-yz :y -34.5 :z 0 :color dark)
+                (edge-yz :y 34.5 :z 0 :color dark)
+                (edge-yz :y 34.5 :z 56.7 :color bevel)
+                (edge-yz :y 32.9 :z 58.3 :color "#3D3C3B" :marking upper)
+                (edge-yz :y 21.5 :z 58.3 :color "#242424")
+                (edge-yz :y 21.5 :z 66.7 :color bevel)
+                (edge-yz :y 19.9 :z 68.3 :color "#444343"
+                    :drawing indicator :marking center)
+                (edge-yz :y -19.9 :z 68.3 :color "#343334")
+                (edge-yz :y -21.5 :z 66.7 :color "#242424")
+                (edge-yz :y -21.5 :z 58.3 :color "#343334" :marking lower)
+                (edge-yz :y -32.9 :z 58.3 :color dark)
+                (edge-yz :y -34.5 :z 56.7 :color dark :drawing panel))))
+
+    (def din6 (din6-with-panel ()))
+
+    (def (din6-row count first-x y z reversed neck)
+        (def pair (terminal 2 neck))
+        (def (slot i)
+            (place-part :solid pair :x (+ first-x (* i 12)) :y y :z z :reverse reversed))
+        (def five (assemble-parts (slot 0) (slot 1) (slot 2) (slot 3) (slot 4)))
+        (if (== count 5) five
+            (if (== count 6) (assemble-parts five (slot 5))
+                (error invalid-row-size count))))
+)

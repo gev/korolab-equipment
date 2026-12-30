@@ -1,0 +1,40 @@
+(module dins.hub4
+    (export hub4 hub4-io)
+
+    (import components.din6)
+    (import components.terminal)
+    (import components.rj45)
+    (import dins.hub4.markings)
+
+    (def light (:halo "#767550" :rim "#A0A065" :core "#FEFEA7"))
+    (def housing (din6-with-panel (rj45 9.5 9.7) 110 light))
+
+    (def (bottom poles x z)
+        (place-part :solid (terminal poles 8.25)
+            :x x :y -34.5 :z z :reverse true))
+
+    (def (top poles x z)
+        (place-part :solid (terminal poles 8.25)
+            :x x :y 34.5 :z z))
+
+    (def lower-row (assemble-parts
+        (bottom 3 -43.83739 7.44296)
+        (bottom 3 -26.83739 7.44296)
+        (bottom 3 -8.83739 7.44296)
+        (bottom 3 9.16261 7.44296)
+        (bottom 2 46.22 7.45)))
+
+    (def upper-row (assemble-parts
+        (top 3 -43.76261 7.44296)
+        (top 6 -19.3 7.45)
+        (top 6 12.61 7.45)
+        (top 4 39.7 7.45)))
+
+    (def (model io)
+        (def body (housing (if io upper-print ()) face-print lower-print))
+        (def base (assemble-parts body lower-row))
+        (if io (assemble-parts base upper-row) base))
+
+    (def hub4 (model false))
+    (def hub4-io (model true))
+)

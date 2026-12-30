@@ -1,0 +1,14 @@
+(module catalog
+    (export models)
+
+    (import dins.dim12)
+    (import dins.relay12)
+    (import dins.hub4)
+
+    (def models (
+        (:name "DIM12" :solid dim12)
+        (:name "Relay12" :solid relay12)
+        (:name "HUB4" :solid hub4)
+        (:name "HUB4-IO" :solid hub4-io)
+    ))
+)

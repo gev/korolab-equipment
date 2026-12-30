@@ -1,0 +1,52 @@
+(module main
+    (export main)
+
+    (import catalog)
+
+    (def selected (local-state (head models)))
+
+    (def (stage item)
+        (repaint-boundary
+            :child (scene-3d :solid item.solid :yaw 26 :pitch 32 :distance 5.5)))
+
+    (def (tile item content active)
+        (choice-chip
+            :label content
+            :choice-chip-selected (== active.name item.name)
+            :choice-chip-on-selected (\ (_) (write selected item))))
+
+    (def (preview item)
+        (def front (sized-box :width 120 :height 90
+            :child (repaint-boundary
+                :child (drawing-2d :solid item.solid))))
+        (def content (column
+            :main-axis-size main-axis-size.min
+            :spacing 6
+            :children (list front (text :text item.name))))
+        (listen (tile item content) selected))
+
+    (def (strip items)
+        (center
+            :child (single-child-scroll-view
+                :scroll-direction axis.horizontal
+                :clip-behavior clip.hard-edge
+                :padding (edge-insets-symmetric :horizontal 20 :vertical 14)
+                :child (row
+                    :spacing 12 :main-axis-size main-axis-size.min
+                    :children (map preview items)))))
+
+    (def (screen args)
+        (material
+            :child (column
+                :cross-axis-alignment cross-axis-alignment.stretch
+                :children (
+                    (expanded :child (listen stage selected))
+                    (strip models)
+                ))))
+
+    (def (index-route args)
+        (route :screen (screen args)))
+
+    (def (main args)
+        (app :routes (:index index-route)))
+)

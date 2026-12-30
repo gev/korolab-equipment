@@ -1,0 +1,26 @@
+(module components.rj45
+    (export rj45)
+
+    (def (rj45 x y)
+        (def (p u v) (list (+ x u) (+ y v)))
+        (def (rect left top right bottom)
+            ((p left top) (p right top) (p right bottom) (p left bottom)))
+        (def (pin i)
+            (def u (+ 3.125 (* 1.25 i)))
+            ((p (+ u 0.6) 7.9) (p (+ u 0.94) 7.9)
+             (p (+ u 0.35) 11.8) (p (- u 0.12) 11.8)))
+        (
+            ("#8E8D8D" (rect 0 0 15 12.5))
+            ("#1B1C16" (
+                (p 1 11.8) (p 1 8.8) (p 1.3 8.8) (p 1.3 6.8)
+                (p 1 6.8) (p 1 3.8) (p 4.5 3.8) (p 4.5 1.6)
+                (p 5 1.6) (p 5 0.8) (p 10 0.8) (p 10 1.6)
+                (p 10.5 1.6) (p 10.5 3.8) (p 14 3.8) (p 14 6.8)
+                (p 13.7 6.8) (p 13.7 8.8) (p 14 8.8) (p 14 11.8)))
+            ("#302820" (rect 1 10.9 14 11.8))
+            ("#8A746B" ((pin 0) (pin 1) (pin 2) (pin 3)
+                        (pin 4) (pin 5) (pin 6) (pin 7)))
+            ("#FDFD9B" (rect 0.4 1.8 4.1 3.4))
+            ("#9AFD9A" (rect 10.9 1.8 14.6 3.4))
+        ))
+)

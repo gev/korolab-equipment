@@ -1,0 +1,17 @@
+(module dins.relay12
+    (export relay12)
+
+    (import components.din6)
+    (import components.terminal)
+    (import dins.relay12.markings)
+
+    (def light (:halo "#5C505C" :rim "#926A92" :core "#FEA8FE"))
+
+    (def relay12
+        (assemble-parts
+            (din6 110 light upper-print face-print lower-print)
+            (din6-row 6 -46.33739 34.5 7.35704 false 8.35)
+            (din6-row 6 -46.3 -34.5 7.45 true 8.25)
+            (place-part :solid (terminal 4 8.25)
+                :x 41.22 :y -34.5 :z 7.45 :reverse true)))
+)

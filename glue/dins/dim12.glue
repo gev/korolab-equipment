@@ -1,0 +1,19 @@
+(module dins.dim12
+    (export dim12)
+
+    (import components.din6)
+    (import components.terminal)
+    (import dins.dim12.markings)
+
+    (def light (:halo "#7F5553" :rim "#AA6F6B" :core "#FEC2A8"))
+
+    (def dim12
+        (assemble-parts
+            (din6 110 light upper-print face-print lower-print)
+            (din6-row 6 -46.26261 34.5 7.44296 false 8.25)
+            (din6-row 5 -46.33739 -34.5 7.44296 true 8.25)
+            (place-part :solid (terminal 3 8.25)
+                :x 16.2 :y -34.5 :z 7.45 :reverse true)
+            (place-part :solid (terminal 4 8.25)
+                :x 41.18261 :y -34.5 :z 7.44296 :reverse true)))
+)
