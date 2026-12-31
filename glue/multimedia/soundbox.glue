@@ -1,6 +1,7 @@
 (module multimedia.soundbox
     (export soundbox)
 
+    (import components.housing)
     (import components.terminal)
     (import multimedia.soundbox.boards)
     (import multimedia.soundbox.grilles)
@@ -10,17 +11,16 @@
     (def width 160)
     (def half-depth 80)
     (def height 40)
-    (def side "#2C2B2C")
 
     (def housing
-        (extrude-x :width width :radius-z 9 :color side
+        (extrude-x :width width :radius-z 9 :color housing-color :end-material housing-material
             :openings-z grilles :inside boards
             :profile (
-                (edge-yz :y (- 0 half-depth) :z 0 :color "#383637" :drawing rims)
-                (edge-yz :y half-depth :z 0 :color side :drawing panel)
-                (edge-yz :y half-depth :z height :color "#4B4848"
-                    :drawing rims :marking lid-print)
-                (edge-yz :y (- 0 half-depth) :z height :color side))))
+                (edge-yz :y (- 0 half-depth) :z 0 :color housing-color :material housing-material)
+                (edge-yz :y half-depth :z 0 :color housing-color :material housing-material :drawing optical :relief panel)
+                (edge-yz :y half-depth :z height :color housing-color :material housing-material
+                    :marking lid-print)
+                (edge-yz :y (- 0 half-depth) :z height :color housing-color :material housing-material))))
 
     (def speaker (terminal 2 8.25))
     (def (output x)

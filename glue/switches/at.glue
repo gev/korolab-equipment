@@ -1,0 +1,100 @@
+(module switches.at
+    (export top-2at top-4at top-4atd top-6at at-2 at-4 at-4d at-6
+        at-silver at-black at-gray at-blue)
+
+    (import components.housing)
+    (import switches.geometry)
+    (import switches.mount)
+    (import switches.at.engraving)
+    (import switches.glass.icons)
+
+    (def at-silver silver-color)
+    (def at-black "#14191D")
+    (def at-gray "#A5AEB2")
+    (def at-blue "#487C97")
+
+    (def (mirror-x p) (list (- 0 (head p)) (head (tail p))))
+    (def (mirror-y p) (list (head p) (- 0 (head (tail p)))))
+    (def (flip-x points) (map mirror-x points))
+    (def (flip-y points) (map mirror-y points))
+    (def (across points) (concat points (reverse (flip-x points))))
+    (def (both-rows points) (concat points (reverse (flip-y points))))
+
+    (def outer ((-50 48) (-49.962 48.390) (-49.848 48.765)
+        (-49.663 49.111) (-49.414 49.414) (-49.111 49.663)
+        (-48.765 49.848) (-48.390 49.962) (-48 50)))
+    (def inner ((-1 2) (-1.038 1.610) (-1.152 1.235) (-1.337 0.889)
+        (-1.586 0.586) (-1.889 0.337) (-2.235 0.152) (-2.610 0.038) (-3 0)))
+    (def (corner y)
+        (concat outer (concat ((-1 50)) (concat (move 0 y inner) (list (list -50 y))))))
+    (def wide (across (concat ((-50 1)) outer)))
+    (def square (corner 1))
+    (def short (corner 18))
+    (def middle (both-rows (concat ((-50 16)) (reverse (flip-y (move 0 -16 inner))))))
+
+    (def (guide light outline)
+        (extrude-z :height 2 :color light :outline outline))
+    (def (junction y)
+        (concat (reverse (move 0 y inner)) (list (list -1 50))))
+    (def (cross light)
+        (def left (concat ((-50 1)) (junction 1)))
+        (guide light (both-rows (across left))))
+    (def (rails light display)
+        (def upper (across (concat ((-50 18)) (junction 18))))
+        (def lower (if display ((50 16) (-50 16))
+            (reverse (across (concat ((-50 16))
+                (concat (flip-y (reverse (move 0 -16 inner))) ((-1 0))))))))
+        (def rail (concat upper lower))
+        (assemble-parts (guide light rail) (guide light (flip-y rail))))
+
+    (def (top face)
+        (assemble-parts sensor-mount (place-part :solid face :z 11.11)))
+
+    (def (at-2 color backlight)
+        (def key (engraved-key color))
+        (top (assemble-parts
+            (guide backlight ((-47.2 -1) (47.2 -1) (47.2 1) (-47.2 1)))
+            (key wide (light-symbol 0 25))
+            (key (flip-y wide) (blind-symbol 0 -25)))))
+
+    (def (at-4 color backlight)
+        (def key (engraved-key color))
+        (top (assemble-parts
+            (cross backlight)
+            (key square (light-symbol -25 25))
+            (key (flip-x square) (lamp-symbol 25 25))
+            (key (flip-y square) (curtains-symbol -25 -25))
+            (key (flip-y (flip-x square)) (blind-symbol 25 -25)))))
+
+    (def display (extrude-z :height 4 :color "#000000" :material "glass"
+        :outline ((-50 -16) (50 -16) (50 16) (-50 16))
+        :marking (
+            ("#5278FF" (map (move 0 -34) temperature))
+            ("#ED2038" (map (move 0 -34) status)))))
+
+    (def (at-4d color backlight)
+        (def key (engraved-key color))
+        (top (assemble-parts
+            (rails backlight true)
+            (key short (combine (light-symbol -25 33) dim-down))
+            (key (flip-x short) (combine (lamp-symbol 25 33) dim-up))
+            display
+            (key (flip-y short) (combine (curtains-symbol -25 -33) power-symbol))
+            (key (flip-y (flip-x short)) (combine (blind-symbol 25 -33) menu-symbol)))))
+
+    (def (at-6 color backlight)
+        (def key (engraved-key color))
+        (top (assemble-parts
+            (rails backlight false)
+            (key short (lamp-symbol -25 32))
+            (key (flip-x short) (light-symbol 25 32))
+            (key middle (blind-symbol -25 0))
+            (key (flip-x middle) (curtains-symbol 25 0))
+            (key (flip-y short) speaker-symbol)
+            (key (flip-y (flip-x short)) note-symbol))))
+
+    (def top-2at (at-2 at-black "#FFFFFF"))
+    (def top-4at (at-4 at-black "#FFFFFF"))
+    (def top-4atd (at-4d at-black "#FFFFFF"))
+    (def top-6at (at-6 at-black "#FFFFFF"))
+)

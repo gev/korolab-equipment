@@ -1,25 +1,31 @@
 (module sensors.doppler.plug
     (export plug2 plug4 plug6)
 
-    (def (port x)
-        ("#21583E" (
-            (list (- x 1.518) 0.366) (list (+ x 1.518) 0.366)
-            (list (+ x 1.518) 4.371) (list (- x 1.518) 4.371))))
+    (import components.terminal)
 
-    (def (screw x)
-        ("#939593" (:center (list x 2.5) :radius 1.435)))
+    (def (port x)
+        (def (rect r low high)
+            ((list (- x r) low) (list (+ x r) low)
+             (list (+ x r) high) (list (- x r) high)))
+        (:outline (rect 1.518 0.366 4.371) :depth 0.664 :color "#35895B"
+            :relief (
+                (:outline (rect 1.15 1.25 4.22) :depth 2.1
+                    :color copper-color :material "copper"
+                    :wall "#286D4A" :wall-material "matte"))))
+
+    (def (screw x) (terminal-screw x 2.5 1.435 0.6 1.2))
 
     (def (plug width ports screws)
         (extrude-x :width width :color "#469F70"
             :profile (
-                (edge-yz :y 5.484 :z 0 :color "#60CF99" :drawing ports)
+                (edge-yz :y 5.484 :z 0 :color "#60CF99" :relief ports)
                 (edge-yz :y 11.1 :z 0 :color "#51B580")
                 (edge-yz :y 11.1 :z 7.9 :color "#469F70")
                 (edge-yz :y 10.6 :z 8.4 :color "#3D9365")
                 (edge-yz :y 10.6 :z 8.8 :color "#469F70")
                 (edge-yz :y 1.6 :z 8.8 :color "#419D6E")
                 (edge-yz :y 1.6 :z 7.9 :color "#419D6E")
-                (edge-yz :y 0 :z 7.9 :color "#50B57F" :drawing screws)
+                (edge-yz :y 0 :z 7.9 :color "#50B57F" :relief screws)
                 (edge-yz :y 0 :z 1.1 :color "#7BDAAE")
                 (edge-yz :y 0.7 :z 1.1 :color "#469F70")
                 (edge-yz :y 0.7 :z 2.1 :color "#60CF99")

@@ -1,6 +1,7 @@
 (module panels.touch10.back
     (export back)
 
+    (import components.housing)
     (import components.rj45)
 
     (def (screw x y)
@@ -25,16 +26,16 @@
         (row 60 60.4) (row 60 68.2) (row 60 76))))
 
     (def (cover width bottom top rear front artwork)
-        (extrude-x :width width :radius-z 4 :color "#555351"
+        (extrude-x :width width :radius-z 4 :color housing-color :end-material housing-material
             :profile (
-                (edge-yz :y bottom :z rear :color "#635F5D" :drawing artwork)
-                (edge-yz :y top :z rear :color "#5E5B59")
-                (edge-yz :y top :z front :color "#454342")
-                (edge-yz :y bottom :z front :color "#4B4947"))))
+                (edge-yz :y bottom :z rear :color housing-color :material housing-material :drawing artwork)
+                (edge-yz :y top :z rear :color housing-color :material housing-material)
+                (edge-yz :y top :z front :color housing-color :material housing-material)
+                (edge-yz :y bottom :z front :color housing-color :material housing-material))))
 
     (def (wall outline)
         (place-part :z 7 :solid
-            (extrude-z :height 13.2 :color "#555351" :outline outline)))
+            (extrude-z :height 13.2 :color housing-color :material housing-material :outline outline)))
 
     (def (jack y)
         (place-part :solid rj45-socket :x -59 :y y :z 7.059))
@@ -47,7 +48,7 @@
             (57.531 4.696) (56 5) (-56 5) (-57.531 4.696) (-58.828 3.828)
             (-59.696 2.531) (-60 1)))
         (wall ((-41 -50) (60 -50) (60 -16.8) (-41 -16.8)))
-        (place-part :z 7 :solid (extrude-z :height 13.2 :color "#121415"
+        (place-part :z 7 :solid (extrude-z :height 13.2 :color housing-color :material housing-material
             :outline ((-42 -50) (-41 -50) (-41 -16.8) (-42 -16.8))))
         (place-part :z 19.459 :solid (extrude-z :height 0.741
             :outline ((-56.5 -50) (-42 -50) (-42 -16.8) (-56.5 -16.8))
@@ -55,16 +56,16 @@
         (jack -49.2) (jack -32.6)))
 
     (def magnet
-        (revolve-z :metallic true :profile (
-            (edge-yz :y 0 :z 0 :color "#CCD0D4" :drawing (
+        (revolve-z :profile (
+            (edge-yz :y 0 :z 0 :color "#C3C8CD" :material "steel" :drawing (
                 ("#75797B" (:center (9.7 9.7) :radius 3.75))
                 ("#35393B" (:center (9.7 9.7) :radius 2.25))
                 ("#17191B" ((8.3 9.7) (9 8.49) (10.4 8.49)
                     (11.1 9.7) (10.4 10.91) (9 10.91)))))
-            (edge-yz :y 9.7 :z 0 :color "#F1F4F7")
-            (edge-yz :y 10 :z 0.3 :color "#A1A7AC")
-            (edge-yz :y 10 :z 2.7 :color "#E0E4E7")
-            (edge-yz :y 9.7 :z 3 :color "#ADB3B9"))))
+            (edge-yz :y 9.7 :z 0 :color "#C3C8CD" :material "steel")
+            (edge-yz :y 10 :z 0.3 :color "#C3C8CD" :material "steel")
+            (edge-yz :y 10 :z 2.7 :color "#C3C8CD" :material "steel")
+            (edge-yz :y 9.7 :z 3 :color "#C3C8CD" :material "steel"))))
 
     (def (mount x y) (place-part :solid magnet :x x :y y))
 

@@ -1,17 +1,18 @@
 (module sensors.doppler
     (export doppler1 doppler5)
 
+    (import components.housing)
     (import sensors.doppler.markings)
     (import sensors.doppler.plug)
 
     (def body
         (revolve-z :profile (
-            (edge-yz :y 0 :z 8.8 :color "#2C2C2D" :marking rear-print)
-            (edge-yz :y 31 :z 8.8 :color "#3A393A")
-            (edge-yz :y 32 :z 9.8 :color "#313031")
-            (edge-yz :y 32 :z 17.8 :color "#1F1E20")
-            (edge-yz :y 32 :z 18 :color "#373636")
-            (edge-yz :y 32 :z 32 :color "#252526"))))
+            (edge-yz :y 0 :z 8.8 :color housing-color :material housing-material :marking rear-print)
+            (edge-yz :y 31 :z 8.8 :color housing-color :material housing-material)
+            (edge-yz :y 32 :z 9.8 :color housing-color :material housing-material)
+            (edge-yz :y 32 :z 17.8 :color housing-color :material housing-material)
+            (edge-yz :y 32 :z 18 :color housing-color :material housing-material)
+            (edge-yz :y 32 :z 32 :color housing-color :material housing-material))))
 
     (def pin
         (revolve-z :profile (
@@ -20,12 +21,12 @@
             (edge-yz :y 1.5 :z 8.8 :color "#6E6E70"))))
 
     (def clip
-        (extrude-x :width 4.9 :color "#252526"
+        (extrude-x :width 4.9 :color housing-color :end-material housing-material
             :profile (
-                (edge-yz :y -3.5 :z 11.4 :color "#373636")
-                (edge-yz :y 3.5 :z 11.4 :color "#252526")
-                (edge-yz :y 3.5 :z 18 :color "#383738")
-                (edge-yz :y -3.5 :z 18 :color "#262627"))))
+                (edge-yz :y -3.5 :z 11.4 :color housing-color :material housing-material)
+                (edge-yz :y 3.5 :z 11.4 :color housing-color :material housing-material)
+                (edge-yz :y 3.5 :z 18 :color housing-color :material housing-material)
+                (edge-yz :y -3.5 :z 18 :color housing-color :material housing-material))))
 
     (def base
         (assemble-parts
@@ -38,19 +39,22 @@
             (place-part :solid plug4 :x 9.435 :y -23.14571)
             (place-part :solid plug6 :x -5.575 :y 23.14571 :reverse true)))
 
+    (def (head-edge radius height)
+        (edge-yz :y radius :z height :color "#FFFFFF" :material "plastic"))
+
     (def flat-head
         (revolve-z :profile (
-            (edge-yz :y 0 :z 32 :color "#C7C6C5")
-            (edge-yz :y 39.4 :z 32 :color "#D4D2D1")
-            (edge-yz :y 39.4 :z 34.4 :color "#F4F2F1")
-            (edge-yz :y 38.4 :z 35.4 :color "#E3E1E0"))))
+            (head-edge 0 32)
+            (head-edge 39.4 32)
+            (head-edge 39.4 34.4)
+            (head-edge 38.4 35.4))))
 
     (def conical-head
         (revolve-z :profile (
-            (edge-yz :y 0 :z 32 :color "#C7C6C5")
-            (edge-yz :y 39.4 :z 32 :color "#D4D2D1")
-            (edge-yz :y 39.4 :z 36.93352 :color "#D1CFCD")
-            (edge-yz :y 25.3493 :z 57 :color "#E7E5E3"
+            (head-edge 0 32)
+            (head-edge 39.4 32)
+            (head-edge 39.4 36.93352)
+            (edge-yz :y 25.3493 :z 57 :color "#FFFFFF" :material "plastic"
                 :drawing (("#B3B0AE" (:center (37.3356 37.8923) :radius 2.5)))))))
 
     (def doppler1 (assemble-parts base flat-head))

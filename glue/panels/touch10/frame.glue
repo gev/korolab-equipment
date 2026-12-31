@@ -1,11 +1,13 @@
 (module panels.touch10.frame
     (export frame)
 
+    (import components.housing)
+
     (def (corner x)
         (("#898683" (:center (list x 4) :radius 1.95))
          ("#211F20" (:center (list x 4) :radius 1.75))))
 
-    (def end (extrude-z :height 11.5 :color "#595655" :bottom "#605D5C"
+    (def end (extrude-z :height 11.5 :color silver-color :material "anodized-aluminum"
         :outline ((-129 76.5) (129 76.5) (128.779 78.744) (128.125 80.901)
             (127.062 82.889) (125.632 84.632) (123.889 86.062)
             (121.901 87.125) (119.744 87.779) (117.5 88)
@@ -14,11 +16,12 @@
             (-128.125 80.901) (-128.779 78.744))
         :bottom-marking (concat (corner 7.5) (corner 250.5))))
 
-    (def (rim y z) (edge-yz :y y :z z :color "#605D5C"))
+    (def (rim y z)
+        (edge-yz :y y :z z :color silver-color :material "anodized-aluminum"))
 
     (def (arc a b z direction)
         (def (p y u v)
-            (edge-yz :y (+ y (* direction u)) :z (+ z (* direction v)) :color "#1A1A1A"))
+            (rim (+ y (* direction u)) (+ z (* direction v))))
         (foldl concat (
                 (p a -1 0) (p a -0.924 0.383) (p a -0.707 0.707)
                 (p a -0.383 0.924) (p a 0 1))
@@ -28,12 +31,15 @@
 
     (def (band low high depth a b z)
         (def center (- 129 (* 0.5 depth)))
-        (def core (extrude-x :width (- 258 (* 2 depth)) :color "#151515"
+        (def core (extrude-x :width (- 258 (* 2 depth)) :color silver-color
+            :end-material "anodized-aluminum"
             :profile ((rim low 25) (rim high 25) (rim high 36.5) (rim low 36.5))))
-        (def rear (extrude-x :width depth :color "#595655"
+        (def rear (extrude-x :width depth :color silver-color
+            :end-material "anodized-aluminum"
             :profile (concat ((rim low 25) (rim high 25) (rim high z))
                 (concat (arc b a z -1) ((rim low z))))))
-        (def front (extrude-x :width depth :color "#595655"
+        (def front (extrude-x :width depth :color silver-color
+            :end-material "anodized-aluminum"
             :profile (concat ((rim low z)) (concat (arc a b z 1)
                 ((rim high z) (rim high 36.5) (rim low 36.5))))))
         (def side (assemble-parts rear front))
@@ -41,12 +47,9 @@
             (place-part :solid side :x center)
             (place-part :solid side :x (- 0 center))))
 
-    (def bezel (extrude-x :width 258 :radius-z 11.5 :color "#595655"
-        :profile (
-            (edge-yz :y -88 :z 36.5 :color "#605D5C")
-            (edge-yz :y 88 :z 36.5 :color "#5E5B59")
-            (edge-yz :y 88 :z 37 :color "#948F8B")
-            (edge-yz :y -88 :z 37 :color "#494746"))))
+    (def bezel (extrude-x :width 258 :radius-z 11.5 :color silver-color
+        :end-material "anodized-aluminum"
+        :profile ((rim -88 36.5) (rim 88 36.5) (rim 88 37) (rim -88 37))))
 
     (def frame (assemble-parts
         (place-part :solid end :z 25)

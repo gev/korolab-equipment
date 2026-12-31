@@ -1,6 +1,8 @@
 (module switches.bottom
     (export bottom)
 
+    (import components.housing)
+    (import components.terminal)
     (import switches.geometry)
     (import switches.legends)
 
@@ -26,33 +28,47 @@
         ((-22.75 -18.5) (-14.75 -18.5) (-14.75 18.5) (-22.75 18.5))
         ((14.75 -18.5) (22.75 -18.5) (22.75 -9.5) (14.75 -9.5))
         ((14.75 1.9) (22.75 1.9) (22.75 18.5) (14.75 18.5))))
-    (def screws (map (circle 2.2)
-        ((-17.35 -21.85) (17.35 -21.85) (-17.35 21.85) (17.35 21.85))))
-    (def cover (extrude-z :height 0.21 :outline rear
+    (def mounts-rear ((-17.35 -21.85) (17.35 -21.85) (-17.35 21.85) (17.35 21.85)))
+    (def screws (map (circle 2.2) mounts-rear))
+    (def cover (extrude-z :height 1.6 :outline rear
         :holes (concat (concat plug-openings screws) (vents (-4 0 4) (-12 -8 -4 0 4 8 12)))
-        :color "#262525" :bottom "#232223" :bottom-marking legends))
+        :color housing-color :material housing-material :bottom-marking legends))
 
-    (def (pin x y)
-        (def (patch ink outline) (list ink (move x y outline)))
-        (
-            (patch "#197446" ((-3.1 -1.65) (2.7 -1.65) (3 1.65) (-3.1 1.65)))
-            (patch "#0C5635" ((-2.7 -1.4) (1.1 -1.4) (1.8 -0.7)
-                (1.8 0.7) (1.1 1.4) (-2.7 1.4)))
-            (patch "#55AF70" ((-3 -1.6) (-2.15 -0.85) (-2.15 0.85) (-3 1.6)))
-            (patch "#B2AB86" ((-0.44 -0.34) (0.44 -0.34) (0.44 0.34) (-0.44 0.34)))
-        ))
-    (def (plug x a b centers)
-        (def block (move x 0 ((-3.5 a) (3.5 a) (3.5 b) (-3.5 b))))
-        (foldl concat (("#259D57" block)) (map (pin x) centers)))
-    (def terminals (foldl concat (
-            ("#183C2A" ((20 12) (32 12) (32 40) (20 40))))
-        (
-            (plug 7.25 7.8 31.45 (10.1 13.91 17.72 21.53 25.34 29.15))
-            (plug 7.25 31.98 44.2 (34.28 38.09 41.9))
-            (plug 44.75 7.8 16.21 (10.1 13.91))
-            (plug 44.75 28.22 44.25 (30.52 34.33 38.14 41.95)))))
-    (def lower (extrude-z :height 8.89 :outline rear
-        :color "#252425" :bottom "#100F10" :bottom-marking terminals))
+    (def inner (around ((17 24.5) (19 23.1) (21 21) (23.1 19) (24.5 17))))
+    (def lower (extrude-z :height 7.5 :outline rear :holes (list inner)
+        :color housing-color :material housing-material))
+    (def boss (extrude-z :height 8 :color housing-color :material housing-material
+        :outline (circle 2.2 (0 0)) :holes (list (circle 1.3 (0 0)))))
+    (def (post p) (place-part :solid boss :x (head p) :y (head (tail p)) :z 1.1))
+    (def (join a b) (assemble-parts a b))
+    (def bosses (foldl join cover (map post mounts-rear)))
+
+    (def (plug sign a b centers)
+        (def x (* sign 18.75))
+        (def (pin y)
+            (def (p u v) (list (+ 3.5 (* sign u)) (+ (- y a) v)))
+            (:outline (
+                (p -3.1 -1.575) (p 1.65 -1.575) (p 1.65 -0.75)
+                (p 2.1 -0.75) (p 2.1 -1.05) (p 3 -1.4) (p 3 1.4)
+                (p 2.1 1.05) (p 2.1 0.75) (p 1.65 0.75) (p 1.65 1.575)
+                (p -3.1 1.575) (p -3.1 0.72) (p -2.9 0) (p -3.1 -0.72))
+                :depth 6.8 :color "#0C5635" :wall "#197446"
+                :relief (
+                    (:outline (:center (p -0.5 0) :radius 0.95)
+                        :depth 5.7 :color "#26794C" :relief (
+                            (:outline ((p -0.7 -0.2) (p -0.3 -0.2) (p -0.3 0.2) (p -0.7 0.2))
+                                :depth 1.6 :color copper-color :material "copper"))))))
+        (place-part :x x :z 0.21 :solid
+            (extrude-x :width 7 :color "#197446" :profile (
+                (edge-yz :y a :z 0 :color "#259D57" :relief (map pin centers))
+                (edge-yz :y b :z 0 :color "#197446")
+                (edge-yz :y b :z 8.89 :color "#197446")
+                (edge-yz :y a :z 8.89 :color "#197446")))))
+    (def terminals (assemble-parts
+        (plug -1 -18.2 5.45 (-15.9 -12.09 -8.28 -4.47 -0.66 3.15))
+        (plug -1 5.98 18.2 (8.28 12.09 15.9))
+        (plug 1 -18.2 -9.79 (-15.9 -12.09))
+        (plug 1 2.22 18.25 (4.52 8.33 12.14 15.95))))
 
     (def socket ((-7 12.05) (7 12.05) (7 17.55) (-7 17.55)))
     (def (contacts y)
@@ -60,10 +76,13 @@
             ("#D3B579" (move x y ((-0.34 -0.34) (0.34 -0.34) (0.34 0.34) (-0.34 0.34)))))
         (map pad (22.97 25.51 28.05 30.59 33.13)))
     (def upper (extrude-z :height 9.29 :outline case-outline
-        :color "#302E2F" :top "#141516"
+        :color housing-color :material housing-material
+        :bottom-marking (
+            ("#183C2A" ((22.05 14.05) (34.05 14.05) (34.05 42.05) (22.05 42.05))))
+        :holes (map (circle 1) mounts-rear)
         :marking (concat (contacts 11.98) (contacts 14.52))))
     (def recess (extrude-z :height 2.51 :outline case-outline :holes (list socket)
-        :color "#302E2F" :top "#133526"))
+        :color housing-color :material housing-material))
 
     (def slot (
         (-2 -1.6) (2 -1.6) (2.8 -1.386) (3.386 -0.8) (3.6 0) (3.386 0.8) (2.8 1.386)
@@ -78,15 +97,14 @@
     (def fasteners (map (circle 1) (around ((37.8 37.8)))))
     (def grille (vents (-12 -8 -4 0 4 8 12) (-20 -16 -12 -8 -4 0 4 8)))
     (def perimeter ((-47.2 -47.2) (47.2 -47.2) (47.2 47.2) (-47.2 47.2)))
-    (def plate (extrude-z :height 3 :outline perimeter :color "#282628"
-        :bottom "#242324" :top "#383638"
+    (def plate (extrude-z :height 3 :outline perimeter :color housing-color :material housing-material
         :holes (foldl concat (list socket) (list mounts fasteners grille))))
-    (def rim (extrude-z :height 5.6 :outline perimeter :color "#302E30" :top "#464446"
+    (def rim (extrude-z :height 5.6 :outline perimeter :color housing-color :material housing-material
         :holes (list (rounded-square 45.6 1.8))))
 
     (def bottom (assemble-parts
-        cover
-        (place-part :solid lower :z 0.21)
+        bosses terminals
+        (place-part :solid lower :z 1.6)
         (place-part :solid upper :z 9.1)
         (place-part :solid recess :z 18.39)
         (place-part :solid plate :z 20.9)

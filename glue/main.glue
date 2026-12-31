@@ -3,9 +3,10 @@
 
     (import catalog)
     (import switches.glass)
+    (import switches.at)
 
-    (def light-models (models-with-glass milk "#FFFFFF"))
-    (def dark-models (models-with-glass black "#FFFFFF"))
+    (def light-models (models-with-colors milk at-silver "#FFFFFF"))
+    (def dark-models (models-with-colors black at-black "#FFFFFF"))
     (def first-model (head models))
     (def selected (local-state first-model.name))
 

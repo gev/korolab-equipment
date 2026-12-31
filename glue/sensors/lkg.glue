@@ -1,21 +1,46 @@
 (module sensors.lkg
     (export lkg)
 
-    (def back (
-        ("#525553" (:center (14 19) :radius 1.5))
-        ("#EBE9E8" (:center (19 19) :radius 2))))
+    (import components.housing)
 
-    (def lkg
-        (revolve-z :profile (
-            (edge-yz :y 0 :z 0 :color "#A9AAAC" :drawing back)
-            (edge-yz :y 19 :z 0 :color "#C9C8C7")
-            (edge-yz :y 19 :z 1.5 :color "#86888A")
-            (edge-yz :y 18 :z 1.5 :color "#A9AAAC")
-            (edge-yz :y 18 :z 11 :color "#929296")
-            (edge-yz :y 19 :z 11 :color "#C9C8C7")
-            (edge-yz :y 19 :z 12.5 :color "#B2B1B1")
-            (edge-yz :y 10.55 :z 12.5 :color "#C8B5B6")
-            (edge-yz :y 10.5 :z 12.5 :color "#FE9292")
-            (edge-yz :y 7.5 :z 12.5 :color "#C8B5B6")
-            (edge-yz :y 7.45 :z 12.5 :color "#B4ADAE"))))
+    (def (circle r) (:center (0 0) :radius r))
+
+    (def (rotate p) (list (- 0 (head (tail p))) (head p)))
+    (def quadrant (
+        (1 0) (0.997859 0.065403) (0.991445 0.130526) (0.980785 0.19509)
+        (0.965926 0.258819) (0.94693 0.321439) (0.92388 0.382683) (0.896873 0.442289)
+        (0.866025 0.5) (0.83147 0.55557) (0.793353 0.608761) (0.75184 0.659346)
+        (0.707107 0.707107) (0.659346 0.75184) (0.608761 0.793353) (0.55557 0.83147)
+        (0.5 0.866025) (0.442289 0.896873) (0.382683 0.92388) (0.321439 0.94693)
+        (0.258819 0.965926) (0.19509 0.980785) (0.130526 0.991445) (0.065403 0.997859)))
+    (def half (concat quadrant (map rotate quadrant)))
+    (def perimeter (concat half (map rotate (map rotate half))))
+    (def (rim radius)
+        (def (scale p) (list (* radius (head p)) (* radius (head (tail p)))))
+        (map scale perimeter))
+
+    (def rear (extrude-z :height 1 :outline (rim 19) :color silver-color :material "anodized-aluminum"
+        :holes ((circle 2) (:center (-5 0) :radius 1.5))))
+    (def (shell radius height)
+        (extrude-z :height height :outline (rim radius) :color silver-color :material "anodized-aluminum"
+            :holes (list (rim 16.75))))
+    (def board (extrude-z :height 1 :outline (rim 16.5) :color "#275C40"
+        :holes ((circle 1.15) (:center (-14.25 0) :radius 1.15)
+                             (:center (14.25 0) :radius 1.15))))
+    (def insert (extrude-z :height 3 :outline (circle 5.7) :color silver-color :material "anodized-aluminum"
+        :holes ((circle 0.8))))
+    (def front (revolve-z :profile (
+        (edge-yz :y 0 :z 11 :color silver-color :material "anodized-aluminum")
+        (edge-yz :y 19 :z 11 :color silver-color :material "anodized-aluminum")
+        (edge-yz :y 19 :z 12.5 :color silver-color :material "anodized-aluminum")
+        (edge-yz :y 10.5 :z 12.5 :color "#FE9292")
+        (edge-yz :y 7.5 :z 12.5 :color silver-color :material "anodized-aluminum"))))
+
+    (def lkg (assemble-parts
+        rear
+        (place-part :solid (shell 19 0.5) :z 1)
+        (place-part :solid (shell 18 9.5) :z 1.5)
+        (place-part :solid board :z 7)
+        (place-part :solid insert :z 8)
+        front))
 )

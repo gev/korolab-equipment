@@ -21,19 +21,19 @@ The Flutter gallery and the Haskell exporter share the same Glue models in `glue
 | Doppler 5 | `sensors.doppler` | `doppler5` | 78.8 × 57 mm |
 | LKG | `sensors.lkg` | `lkg` | 38 × 12.5 mm |
 
-Both Doppler models use one base with two mounting clips, two screw tips and three rear plugs at 3.81 mm pitch. Their rear labels match in the two STL assemblies. The flat and conical heads meet the base at the same height of 32 mm. The conical head accounts for the 1 mm difference between the source assemblies.
+The flat and conical Doppler heads are white plastic. Both models use one graphite plastic base with two mounting clips, two screw tips and three rear plugs at 3.81 mm pitch. Each plug has stepped wire entries and slotted screws. Their rear labels match in the two STL assemblies. The flat and conical heads meet the base at the same height of 32 mm. The conical head accounts for the 1 mm difference between the source assemblies.
 
-LKG has a red ring with a 15 mm inner diameter and a 21 mm outer diameter. The rear face shows the cable outlet. The STL assembly omits the cable.
+The LKG enclosure is silver anodized aluminum. It has a red ring with a 15 mm inner diameter and a 21 mm outer diameter. The 1 mm rear wall has a 4 mm central cable outlet and a 3 mm opening 5 mm to its left. Both open into a cavity above the circuit board. The STL assembly omits the cable.
 
 ## Audio
 
 [SoundBox 4|50](https://korolab.pro/audio-multi-room) is available as `soundbox` in `multimedia.soundbox`. The enclosure uses the published dimensions of 160 × 160 × 40 mm. Four two-pole speaker plugs extend the depth to 171.49 mm. They use the same `terminal` component as the DIN modules.
 
-The supplied renders determine the corner radius, grille pattern, connector positions and lid lettering. The lid and base share the same two 57-hole grilles. A single opening pattern reveals two circuit boards. Each board has traces on both sides and two raised chips. The board dimensions, component placement and trace patterns are illustrative.
+The supplied renders determine the corner radius, grille pattern, connector positions and lid lettering. The recessed power inlet has two steel pins. The RJ45 socket has eight copper contacts. Their internal depths and contact shapes are approximate. The lid and base share the same two 57-hole grilles. A single opening pattern reveals two circuit boards. Each board has traces on both sides and two raised chips. The board dimensions, component placement and trace patterns are illustrative.
 
 ## TouchPanel
 
-The `panels.touch10` module exports `touch10` and the `touch-panel` constructor. The Touch10 STL assembly measures 258 × 176 × 37.5 mm including the four rear magnets. The two rear cover sections carry a 10 × 10 vent pattern. The side opening measures 33.2 × 13.2 mm. Two recessed RJ45 sockets sit behind it at a 16.6 mm pitch. The opening and board position follow the STL, while the port housings, contacts and LEDs are illustrative. Both frame ends have a 38 × 2 mm slot and a 2 mm round opening. The four silver magnets measure 20 × 3 mm each. The visible glass measures 255 × 173 mm with a 15 mm border around a 225 × 143 mm display.
+The `panels.touch10` module exports `touch10` and the `touch-panel` constructor. The Touch10 STL assembly measures 258 × 176 × 37.5 mm including the four rear magnets. The enclosure consists of a silver anodized aluminum display frame and a graphite plastic rear cover. The two rear cover sections carry a 10 × 10 vent pattern. The side opening measures 33.2 × 13.2 mm. Two recessed RJ45 sockets sit behind it at a 16.6 mm pitch. The opening and board position follow the STL, while the port housings, contacts and LEDs are illustrative. Both frame ends have a 38 × 2 mm slot and a 2 mm round opening. The four steel magnets measure 20 × 3 mm each. The visible glass measures 255 × 173 mm with a 15 mm border around a 225 × 143 mm display.
 
 ```glue
 (def touch10 (touch-panel (texture-asset "panels/touch10/flow.jpg")))
@@ -43,22 +43,23 @@ The supplied Flow screenshot is cropped to the window contents and resized to 11
 
 ## Heating
 
-`heating.mix-h` exports the closed MIX-H controller as `mix-h`. The 190 × 59 × 42.1 mm enclosure has 5 mm corner radii. The rear cable entry widens from 150 mm to 162 mm at the edge. The base has nine mounting holes. Each of the four lid bores has a 6.6 mm counterbore 16 mm deep and a 3.3 mm passage below it. The lid lettering follows the STL contours. The PCB and nine simplified terminal blocks follow their positions in the assembly. The inner shield is omitted to keep the terminals visible through the cable opening. The manifold and external hardware are omitted.
+`heating.mix-h` exports the closed MIX-H controller as `mix-h`. The 190 × 59 × 42.1 mm enclosure has 5 mm corner radii. The rear cable entry widens from 150 mm to 162 mm at the edge. The base has nine mounting holes. Each of the four lid bores has a 6.6 mm counterbore 16 mm deep and a 3.3 mm passage below it. The lid lettering follows the STL contours. The PCB and nine simplified terminal blocks follow their positions in the assembly. All nine terminal blocks have recessed metal screws. The seven blocks facing the cable entry have stepped wire ports. The inner shield is omitted to keep the terminals visible through the cable opening. The manifold and external hardware are omitted.
 
 ## Components
 
-- `glue/components/din6.glue` defines the stepped enclosure as a single closed profile. The model takes a width, indicator colors and artwork for three faces. The optional side panel carries the RJ45 drawing on Hub4 and SRV. The `din6-row` helper places three, five or six two-pole blocks at 12 mm intervals.
-- `glue/components/terminal.glue` defines one terminal block with a configurable pole count and mounting height. Screws and wire openings repeat at a 5 mm pitch.
+- `glue/components/housing.glue` defines `housing-color` and `housing-material` for graphite plastic, including bevels and recesses. The anodized aluminum housings and silver AT keys share `silver-color`. The 3D lights provide the shading. Markings, indicators, connectors, glass and metal have their own colors.
+- `glue/components/din6.glue` defines the stepped enclosure as a single closed profile. The model takes a width, indicator colors and artwork for three faces. The optional side panel houses a recessed RJ45 socket on Hub4 and SRV. The `din6-row` helper places three, five or six two-pole blocks at 12 mm intervals.
+- `glue/components/terminal.glue` defines one terminal block with a configurable pole count and mounting height. Recessed slotted screws and stepped wire openings repeat at a 5 mm pitch. The screw heads sit 1.5 mm below the surface. The wire openings extend 6.9 mm into the block. The copper contact sits at the bottom of each opening. The walls retain their green finish.
 - `glue/dins/` contains the assemblies, indicator colors and terminal positions. Each model has its own `markings.glue` file. DIM12, Relay12 and LED12 share the RSS, +, −, A and B outlines in `glue/components/din6/rss.glue`.
 - LED12 has two groups of three PWM terminal blocks in each row. The center spacing increases from 12 to 14 mm between groups. The lower row ends with a four-pole RSS connector.
 - MIX12_6 groups twelve digital inputs into three six-pole blocks at 32 mm intervals. Each block has four inputs and two power contacts. The lower row carries six relay outputs and a four-pole RSS connector.
-- Hub4 has four upper terminal blocks labeled 1W, DI, PWM and LA. The lower row carries four RS-485 ports and the 24 V supply. `glue/components/rj45.glue` draws the Ethernet port on the side wall.
+- Hub4 has four upper terminal blocks labeled 1W, DI, PWM and LA. The lower row carries four RS-485 ports and the 24 V supply. `glue/components/rj45.glue` defines the Ethernet socket with a latch opening and eight copper contacts.
 - SRV has a green indicator, four upper blocks labeled 1W, DI, PWM and LA, four RSM blocks labeled A/B/G and a 24 V connector. Its Ethernet port sits on the side wall above the RSM blocks.
 - `glue/catalog.glue` lists the models in display and export order. `glue/main.glue` opens DIM12 in a single 3D view above a horizontal strip of flat previews. Selecting another model preserves the camera angle and zoom.
 
 ## Glass switches
 
-The gallery contains four assemblies. Each combines the same `switches.bottom` base with a removable head from `switches.glass`. The base and heads can also be exported individually.
+The gallery includes four Glass assemblies. Each combines the same `switches.bottom` base with a removable head from `switches.glass`. The base and heads can also be exported individually.
 
 | Assembly | `switches.smart` | `switches.glass` | Head constructor |
 | --- | --- | --- | --- |
@@ -78,9 +79,32 @@ Each constructor accepts a glass color and a button backlight color. The Flutter
 (def example (smart bottom blue-on-white))
 ```
 
-The Smart 4GD and Smart 6G STL assemblies share the same 94.4 × 94.4 × 29.5 mm base. The 100 × 100 × 4 mm glass and the connector fit give an overall depth of 33.5 mm. The 2G and 4G use the same envelope and the button layouts from the supplied renders. The rear legends follow the STL contours. Contact details are simplified for visualization.
+The Smart 4GD and Smart 6G STL assemblies share the same 94.4 × 94.4 × 29.5 mm base. The 100 × 100 × 4 mm glass and the connector fit give an overall depth of 33.5 mm. The 2G and 4G use the same envelope and the button layouts from the supplied renders. The rear legends follow the STL contours. The 1.6 mm rear cover has 21 vents, four stepped mounting holes and three cutouts around the four connectors. The connectors have 15 recessed metal pins in total.
 
-The switches and TouchPanel declare `:material "glass"` on the front face. The 3D viewer supplies the lights and reflections. Flat previews and SVG exports keep the artwork free of highlights.
+The Glass switches and TouchPanel declare `:material "glass"` on the front face. The 3D viewer supplies the lights and reflections. Flat previews and SVG exports keep the artwork free of highlights.
+
+## AT switches
+
+Each AT head fits the same `switches.bottom` base as the Glass heads. The gallery shows complete assemblies. Each measures 100 × 100 × 33.5 mm.
+
+| Assembly | `switches.smart` | `switches.at` | Head constructor |
+| --- | --- | --- | --- |
+| Smart 2AT | `smart-2at` | `top-2at` | `at-2` |
+| Smart 4AT | `smart-4at` | `top-4at` | `at-4` |
+| Smart 4ATD | `smart-4atd` | `top-4atd` | `at-4d` |
+| Smart 6AT | `smart-6at` | `top-6at` | `at-6` |
+
+The first argument sets the anodized aluminum color. Use `at-silver`, `at-black`, `at-gray`, `at-blue` or a custom `#RRGGBB` value. The second argument controls the recessed light strips. Flutter uses silver in light mode and black in dark mode. Standalone heads and server exports default to black. The strips default to white in both renderers.
+
+```glue
+(import switches.at)
+(import switches.bottom)
+(import switches.smart)
+
+(def example (smart bottom (at-4d at-silver "#FFFFFF")))
+```
+
+The key outlines and strip locations follow the 2AT, 4AT and 6AT STL assemblies. The engraved symbols expose bare aluminum through a 0.06 mm layer chosen for visualization. The 4ATD layout uses the outer rows of the 6AT and the supplied front view. A single 100 × 32 mm black glass display replaces the middle keys. Its temperature and status graphics come from the Glass 4GD and keep their original colors in both themes.
 
 ## Dimensions and colors
 
@@ -88,4 +112,4 @@ The DIN dimensions come from the Relay12, DIM12 and MIX12_6 v16, LED12 and SRV v
 
 All DIN modules use the same terminal blocks with an 11.49 mm projection beyond the enclosure. Each DIN module measures 110 × 91.98 × 68.3 mm including the terminals. Terminal positions along the rail and mounting heights follow each assembly.
 
-The DIN and sensor models omit circuit boards, cutouts, seams, internal cavities and fine relief. The RJ45 port is a drawing on the side wall. Its 15 × 12.5 mm outline follows the STL opening. The supplied renders provide the colors and the port details. DIN and sensor label contours come from the STL faces recessed by 0.01 mm. The SoundBox label follows the top view in the supplied renders.
+The DIN and Doppler enclosures omit circuit boards, seams and fine internal details. The Hub4 and SRV Ethernet sockets follow the 15 × 12.5 mm STL opening. The 9 mm socket depth and pin geometry are illustrative. The connector and label colors follow the supplied renders. DIN and sensor label contours come from the STL faces recessed by 0.01 mm. The SoundBox label follows the top view in the supplied renders.

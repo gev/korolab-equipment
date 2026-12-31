@@ -1,0 +1,30 @@
+(module switches.mount
+    (export standard-mount sensor-mount)
+
+    (import components.housing)
+    (import switches.geometry)
+
+    (def (row y)
+        (def (contact x)
+            (move x y ((-0.39 -0.39) (0.39 -0.39) (0.39 0.39) (-0.39 0.39))))
+        (map contact (1.52 4.06 6.6 9.14 11.68)))
+    (def socket ((-6.6 12.3) (6.6 12.3) (6.6 17.3) (-6.6 17.3)))
+    (def connector (assemble-parts
+        (extrude-z :height 2.51 :outline socket :color "#202123" :bottom "#38393B"
+            :bottom-marking (("#0C0D10" (concat (row 1.23) (row 3.77)))))
+        (place-part :z 2.51 :solid
+            (extrude-z :height 3 :outline socket :color "#202123"))))
+
+    (def seats (map (circle 2.45) ((-27.5 -40) (27.5 -40) (-27.5 40) (27.5 40))))
+    (def sensors (
+        (circle 2.75 (-15.25 -39.35))
+        ((-3.5 -40.1) (-3 -41.5) (-1.5 -42.1) (1.5 -42.1) (3 -41.5)
+            (3.5 -40.1) (3 -38.7) (1.5 -38.1) (-1.5 -38.1) (-3 -38.7))
+        (circle 2.75 (15.25 -39.35))))
+    (def (housing holes)
+        (def body (extrude-z :height 5.6 :color housing-color :material housing-material
+            :outline (rounded-square 45.4 1.8) :holes holes))
+        (assemble-parts connector (place-part :solid body :z 5.51)))
+    (def standard-mount (housing seats))
+    (def sensor-mount (housing (concat seats sensors)))
+)

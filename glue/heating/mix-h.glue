@@ -1,6 +1,9 @@
 (module heating.mix-h
     (export mix-h)
 
+    (import components.housing)
+    (import components.terminal)
+
     (def label (
         ("#C2BFBD" (
             ((85.3568 20) (86.6735 20) (86.6735 15.6187) (86.6866 15.6301)
@@ -41,7 +44,7 @@
     (def base
         (extrude-z :height 2.5 :outline base-outline
             :holes (concat (map (hole 2.5) mounts) clamp-holes)
-            :color "#272425" :bottom "#393635" :top "#242223"))
+            :color housing-color :material housing-material))
 
     (def rim
         (extrude-z :height 4.5 :outline base-outline
@@ -50,13 +53,13 @@
                     (-79.4 23.6) (-79.4 22.5) (-79.88 19.68) (-81.25 17.17)
                     (-83.6 15.25) (-83.6 16.5) (-92 16.5))
                 (hole 1.8 (-81 -20.5)) (hole 1.8 (81 -20.5)))
-            :color "#343132" :top "#201F20"))
+            :color housing-color :material housing-material))
 
-    (def (sleeve outer inner height color top)
+    (def (sleeve outer inner height)
         (extrude-z :outline (hole outer (0 0)) :height height
-            :holes (list (hole inner (0 0))) :color color :top top))
+            :holes (list (hole inner (0 0))) :color housing-color :material housing-material))
 
-    (def spacer (sleeve 3.5 1.6 4.5 "#211F20" "#232122"))
+    (def spacer (sleeve 3.5 1.6 4.5))
 
     (def (place-at solid z points)
         (def (at xy) (place-part :solid solid :x (head xy) :y (head (tail xy)) :z z))
@@ -73,69 +76,89 @@
                 (-81.07 19.53) (-82.7 17.1) (-85.13 15.47) (-88 14.9)
                 (-89.7 14.3) (-90.3 12.9))))
 
-    (def (port pitch)
-        (def x (* 0.5 pitch))
-        (("#1D563E" ((list 0.45 2.6) (list (- pitch 0.45) 2.6)
-            (list (- pitch 0.45) 6.5) (list 0.45 6.5)))
-         ("#101C19" (hole (* pitch 0.31) (list x 4.55)))
-         ("#959889" ((list (- x 0.85) 5.2) (list (+ x 0.85) 5.2)
-            (list (+ x 0.85) 5.65) (list (- x 0.85) 5.65)))))
+    (def (port x half start end depth)
+        (def (rect r a b)
+            ((list (- x r) a) (list (+ x r) a) (list (+ x r) b) (list (- x r) b)))
+        ((:outline (rect half start end)
+            :depth 0.7 :color "#286F50"
+            :relief (
+                (:outline (rect 1.1 (+ start 1.15) (- end 0.45))
+                    :depth depth :color copper-color :material "copper"
+                    :wall "#1D563E" :wall-material "matte")))))
 
-    (def (terminal poles pitch depth height)
+    (def (plug poles pitch depth height screw inlet)
         (extrude-x :width (* poles pitch) :color "#2D7854"
             :profile (
                 (edge-yz :y 1.45 :z 0 :color "#296A4C")
                 (edge-yz :y depth :z 0 :color "#32845E")
-                (edge-yz :y depth :z height :color "#51B580" :pitch pitch
-                    :drawing (("#20563E" (hole (* 0.38 pitch) (list (* 0.5 pitch) 4)))
-                        ("#A1A7A2" (hole (* 0.31 pitch) (list (* 0.5 pitch) 4)))))
+                (edge-yz :y depth :z height :color "#51B580"
+                    :pitch pitch :relief (list screw))
                 (edge-yz :y 0.8 :z height :color "#5EBC8E")
                 (edge-yz :y 0 :z (- height 0.8) :color "#409E70"
-                    :pitch pitch :drawing (port pitch))
-                (edge-yz :y 0 :z (- height 9) :color "#256748")
-                (edge-yz :y 1.45 :z (- height 9) :color "#307F59"))))
+                    :pitch pitch :relief inlet)
+                (edge-yz :y 0 :z (- height 13) :color "#256748")
+                (edge-yz :y 1.45 :z (- height 13) :color "#307F59"))))
 
     (def (large x n)
-        (place-part :solid (terminal n 5.08 12.598 29.1) :x x :y 12.05 :z 8.6))
+        (place-part :solid (plug n 5.08 12.598 29.1
+            (terminal-screw 2.54 6.798 2 1.5 2.2)
+            (port 2.54 1.65 7.1 11.9 6.8))
+            :x x :y 12.05 :z 8.6))
     (def (small x n)
-        (place-part :solid (terminal n 3.81 10.5 21.7) :x x :y 13.455 :z 8.6))
+        (place-part :solid (plug n 3.81 10.5 21.7
+            (terminal-screw 1.905 5.25 1.5 1.006 1.606)
+            (port 1.905 1.5 4.65 9.15 2.441))
+            :x x :y 13.455 :z 8.6))
+
+    (def (side-block x y depth width height screws)
+        (def half (* 0.5 width))
+        (place-part :x x :y y :z 8.6 :solid
+            (extrude-x :width depth :color "#348860" :profile (
+                (edge-yz :y (- 0 half) :z 0 :color "#296A4C")
+                (edge-yz :y half :z 0 :color "#348860")
+                (edge-yz :y half :z height :color "#51B580" :relief screws)
+                (edge-yz :y (- 0 half) :z height :color "#348860")))))
 
     (def terminals (assemble-parts
         (large -63.94 4) (large 14.58 3) (large 32.58 3) (large 50.58 3)
         (small -39.875 6) (small -14.575 6) (small 66.89 3)
-        (place-part :solid (extrude-z :height 29.1 :color "#348860" :top "#51B580"
-            :outline ((-90.048 -5.1) (-77.45 -5.1) (-77.45 5.06) (-90.048 5.06))) :z 8.6)
-        (place-part :solid (extrude-z :height 21.7 :color "#348860" :top "#51B580"
-            :outline ((79.455 -8) (89.955 -8) (89.955 8.03) (79.455 8.03))) :z 8.6)))
+        (side-block -83.749 -0.02 12.598 10.16 29.1
+            ((terminal-screw 6.798 2.54 2 1.5 2.2)
+             (terminal-screw 6.798 7.62 2 1.5 2.2)))
+        (side-block 84.705 0.015 10.5 16.03 21.7
+            ((terminal-screw 5.25 2.3 1.5 1.006 1.606)
+             (terminal-screw 5.25 6.11 1.5 1.006 1.606)
+             (terminal-screw 5.25 9.92 1.5 1.006 1.606)
+             (terminal-screw 5.25 13.73 1.5 1.006 1.606)))))
 
     (def side
-        (extrude-z :height 33 :color "#343132"
+        (extrude-z :height 33 :color housing-color :material housing-material
             :outline ((92.5 -28.83) (93.536 -28.036) (94.33 -27) (94.83 -25.794)
                 (95 -24.5) (95 24.5) (94.83 25.794) (94.33 27)
                 (93.536 28.036) (92.5 28.83) (92.5 27.8) (93.3 24.5)
                 (93.3 -24.5) (92.5 -27.8))))
 
     (def wall
-        (extrude-z :height 33 :color "#393535" :bottom "#433F3E"
+        (extrude-z :height 33 :color housing-color :material housing-material
             :outline ((-92.5 -28.83) (-91.294 -29.33) (-90 -29.5)
                 (90 -29.5) (91.294 -29.33) (92.5 -28.83) (92.5 -27.8) (-92.5 -27.8))))
 
     (def lip
-        (extrude-x :width 150 :color "#262324"
+        (extrude-x :width 150 :color housing-color :end-material housing-material
             :profile (
-                (edge-yz :y -27.8 :z 7.1 :color "#403D3C")
-                (edge-yz :y -26.4 :z 7.1 :color "#252324")
-                (edge-yz :y -26.4 :z 10.7 :color "#242122")
-                (edge-yz :y -27.8 :z 12.1 :color "#211F20"))))
+                (edge-yz :y -27.8 :z 7.1 :color housing-color :material housing-material)
+                (edge-yz :y -26.4 :z 7.1 :color housing-color :material housing-material)
+                (edge-yz :y -26.4 :z 10.7 :color housing-color :material housing-material)
+                (edge-yz :y -27.8 :z 12.1 :color housing-color :material housing-material))))
 
     (def post (assemble-parts
-        (place-part :solid (sleeve 3.9 0.9 10.6 "#221F20" "#151415") :z 7)
-        (place-part :solid (sleeve 3.9 1.65 8.5 "#171617" "#211F20") :z 17.6)
-        (place-part :solid (sleeve 3.9 3.3 14 "#121113" "#2A2728") :z 26.1)))
+        (place-part :solid (sleeve 3.9 0.9 10.6) :z 7)
+        (place-part :solid (sleeve 3.9 1.65 8.5) :z 17.6)
+        (place-part :solid (sleeve 3.9 3.3 14) :z 26.1)))
 
     (def lid
         (extrude-z :height 2 :outline perimeter :holes (map (hole 3.3) corners)
-            :color "#393535" :bottom "#1D1B1C" :top "#3D3A39" :marking label))
+            :color housing-color :material housing-material :marking label))
 
     (def mix-h (assemble-parts
         base (place-part :solid rim :z 2.5)

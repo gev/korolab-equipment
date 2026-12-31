@@ -1,0 +1,40 @@
+(module switches.at.engraving
+    (export engraved-key light-symbol lamp-symbol curtains-symbol blind-symbol
+        speaker-symbol note-symbol dim-down dim-up power-symbol menu-symbol combine)
+
+    (import switches.glass.icons)
+
+    (def (symbol contours outer islands x y scale)
+        (def (point p)
+            (list (+ x (* scale (head p))) (- y (* scale (head (tail p))))))
+        (def (ring i) (map point (head (drop i contours))))
+        (def (island indices) (map ring indices))
+        (:cuts (map ring outer) :islands (map island islands)))
+
+    (def (combine a b)
+        (:cuts (concat a.cuts b.cuts) :islands (concat a.islands b.islands)))
+
+    (def (light-symbol x y) (symbol bulb (0 1 2 3 5 8 9 10 11) ((4 7) (6)) x y 1))
+    (def (lamp-symbol x y) (symbol lamp (0 1 2 4 5 6) ((3)) x y 1))
+    (def (curtains-symbol x y) (symbol curtains (0) ((1) (2)) x y 1))
+    (def (blind-symbol x y) (symbol blind (0 1 2 3) () x y 1))
+    (def speaker-symbol (symbol speaker (0 2 3) ((1)) -25 -32 1))
+    (def note-symbol (symbol note (0) () 25 -32 1))
+    (def dim-down (symbol down (0) () -6 23.3 0.33))
+    (def dim-up (symbol up (0) () 6 23.3 0.33))
+    (def power-symbol (symbol power (0 1) () -6 -23.3 0.29))
+    (def menu-symbol (symbol grid (0 1 4 5) ((2) (3) (6) (7)) 6 -23.3 0.33))
+
+    (def (engraved-key color outline mark)
+        (def depth 0.06)
+        (def body (extrude-z :height (- 4 depth) :outline outline
+            :color color :material "anodized-aluminum"
+            :top "#E1E3E4" :top-material "aluminum"))
+        (def (finish shape holes)
+            (extrude-z :height depth :outline shape :holes holes
+                :color color :material "anodized-aluminum"))
+        (def (fill part rings)
+            (assemble-parts part (finish (head rings) (tail rings))))
+        (def skin (foldl fill (finish outline mark.cuts) mark.islands))
+        (assemble-parts body (place-part :solid skin :z (- 4 depth))))
+)

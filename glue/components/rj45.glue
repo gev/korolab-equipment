@@ -1,42 +1,43 @@
 (module components.rj45
     (export rj45 rj45-socket)
 
+    (import components.terminal)
+
     (def (rj45 x y)
         (def (p u v) (list (+ x u) (+ y v)))
         (def (rect left top right bottom)
             ((p left top) (p right top) (p right bottom) (p left bottom)))
         (def (pin i)
             (def u (+ 3.125 (* 1.25 i)))
-            ((p (+ u 0.6) 7.9) (p (+ u 0.94) 7.9)
-             (p (+ u 0.35) 11.8) (p (- u 0.12) 11.8)))
-        (
-            ("#8E8D8D" (rect 0 0 15 12.5))
-            ("#1B1C16" (
-                (p 1 11.8) (p 1 8.8) (p 1.3 8.8) (p 1.3 6.8)
-                (p 1 6.8) (p 1 3.8) (p 4.5 3.8) (p 4.5 1.6)
-                (p 5 1.6) (p 5 0.8) (p 10 0.8) (p 10 1.6)
-                (p 10.5 1.6) (p 10.5 3.8) (p 14 3.8) (p 14 6.8)
-                (p 13.7 6.8) (p 13.7 8.8) (p 14 8.8) (p 14 11.8)))
-            ("#302820" (rect 1 10.9 14 11.8))
-            ("#8A746B" ((pin 0) (pin 1) (pin 2) (pin 3)
-                        (pin 4) (pin 5) (pin 6) (pin 7)))
-            ("#FDFD9B" (rect 0.4 1.8 4.1 3.4))
-            ("#9AFD9A" (rect 10.9 1.8 14.6 3.4))
-        ))
+            (:outline ((p (+ u 0.6) 7.9) (p (+ u 0.94) 7.9)
+                (p (+ u 0.35) 11.25) (p (- u 0.12) 11.25))
+                :depth 5.6 :color copper-color :material "copper"))
+        ((:outline (rect 0 0 15 12.5) :depth 0.1 :color "#8E8D8D"
+            :relief (
+                (:outline (
+                    (p 1 11.8) (p 1 8.8) (p 1.3 8.8) (p 1.3 6.8)
+                    (p 1 6.8) (p 1 3.8) (p 4.5 3.8) (p 4.5 1.6)
+                    (p 5 1.6) (p 5 0.8) (p 10 0.8) (p 10 1.6)
+                    (p 10.5 1.6) (p 10.5 3.8) (p 14 3.8) (p 14 6.8)
+                    (p 13.7 6.8) (p 13.7 8.8) (p 14 8.8) (p 14 11.8))
+                    :depth 9 :color "#151613" :wall "#222426"
+                    :relief (map pin (0 1 2 3 4 5 6 7)))
+                (:outline (rect 0.4 1.8 4.1 3.4) :depth 0 :color "#FDFD9B")
+                (:outline (rect 10.9 1.8 14.6 3.4) :depth 0 :color "#9AFD9A")))))
 
-    (def (shell ink wall x0 x1 y0 y1 z0 z1)
+    (def (shell ink wall material x0 x1 y0 y1 z0 z1)
         (place-part :x (* 0.5 (+ x0 x1)) :solid
-            (extrude-x :width (- x1 x0) :color ink
+            (extrude-x :width (- x1 x0) :color ink :end-material material
                 :profile (
-                    (edge-yz :y y0 :z z0 :color wall)
-                    (edge-yz :y y1 :z z0 :color wall)
-                    (edge-yz :y y1 :z z1 :color wall)
-                    (edge-yz :y y0 :z z1 :color wall)))))
+                    (edge-yz :y y0 :z z0 :color wall :material material)
+                    (edge-yz :y y1 :z z0 :color wall :material material)
+                    (edge-yz :y y1 :z z1 :color wall :material material)
+                    (edge-yz :y y0 :z z1 :color wall :material material)))))
 
     (def (block ink x0 x1 y0 y1 z0 z1)
-        (shell ink ink x0 x1 y0 y1 z0 z1))
-    (def metal (shell "#8E8D8D" "#222426" 0 17))
-    (def spring (block "#C4A46C" 5.6 9 0 0.48 9.4 11.25))
+        (shell ink ink "matte" x0 x1 y0 y1 z0 z1))
+    (def metal (shell "#8E8D8D" "#222426" "matte" 0 17))
+    (def spring (shell copper-color copper-color "copper" 5.6 9 0 0.48 9.4 11.25))
     (def (contact y) (place-part :solid spring :y y))
 
     (def rj45-socket (assemble-parts

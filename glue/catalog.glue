@@ -1,5 +1,5 @@
 (module catalog
-    (export models models-with-glass)
+    (export models models-with-glass models-with-colors)
 
     (import dins.dim12)
     (import dins.relay12)
@@ -14,6 +14,7 @@
     (import heating.mix-h)
     (import switches.bottom)
     (import switches.glass)
+    (import switches.at)
     (import switches.smart)
 
     (def equipment (
@@ -31,15 +32,25 @@
         (:name "MIX-H" :solid mix-h)
     ))
 
-    (def (models-with-glass color backlight)
+    (def (catalog-with-colors glass-color glass-light at-color at-light)
         (def (device name make-top)
-            (:name name :solid (smart bottom (make-top color backlight))))
+            (:name name :solid (smart bottom (make-top glass-color glass-light))))
         (concat equipment (
             (device "Smart 2G" glass-2g)
             (device "Smart 4G" glass-4g)
             (device "Smart 4GD" glass-4gd)
             (device "Smart 6G" glass-6g)
+            (:name "Smart 2AT" :solid (smart bottom (at-2 at-color at-light)))
+            (:name "Smart 4AT" :solid (smart bottom (at-4 at-color at-light)))
+            (:name "Smart 4ATD" :solid (smart bottom (at-4d at-color at-light)))
+            (:name "Smart 6AT" :solid (smart bottom (at-6 at-color at-light)))
         )))
 
-    (def models (models-with-glass black ivory))
+    (def (models-with-colors glass-color at-color backlight)
+        (catalog-with-colors glass-color backlight at-color backlight))
+
+    (def (models-with-glass color backlight)
+        (models-with-colors color at-black backlight))
+
+    (def models (catalog-with-colors black ivory at-black "#FFFFFF"))
 )

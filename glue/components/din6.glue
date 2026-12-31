@@ -1,10 +1,8 @@
 (module components.din6
     (export din6 din6-with-panel din6-row)
 
+    (import components.housing)
     (import components.terminal)
-
-    (def dark "#282727")
-    (def bevel "#938F90")
 
     (def (din6-with-panel panel width light upper center lower)
         (def right (- width 8.5))
@@ -14,21 +12,21 @@
             (strip light.halo 16.9 22.9)
             (strip light.rim 18.4 21.4)
             (strip light.core 18.9 20.9)))
-        (extrude-x :width width :color "#414042"
+        (extrude-x :width width :color housing-color :end-material housing-material
             :profile (
-                (edge-yz :y -34.5 :z 0 :color dark)
-                (edge-yz :y 34.5 :z 0 :color dark)
-                (edge-yz :y 34.5 :z 56.7 :color bevel)
-                (edge-yz :y 32.9 :z 58.3 :color "#3D3C3B" :marking upper)
-                (edge-yz :y 21.5 :z 58.3 :color "#242424")
-                (edge-yz :y 21.5 :z 66.7 :color bevel)
-                (edge-yz :y 19.9 :z 68.3 :color "#444343"
+                (edge-yz :y -34.5 :z 0 :color housing-color :material housing-material)
+                (edge-yz :y 34.5 :z 0 :color housing-color :material housing-material)
+                (edge-yz :y 34.5 :z 56.7 :color housing-color :material housing-material)
+                (edge-yz :y 32.9 :z 58.3 :color housing-color :material housing-material :marking upper)
+                (edge-yz :y 21.5 :z 58.3 :color housing-color :material housing-material)
+                (edge-yz :y 21.5 :z 66.7 :color housing-color :material housing-material)
+                (edge-yz :y 19.9 :z 68.3 :color housing-color :material housing-material
                     :drawing indicator :marking center)
-                (edge-yz :y -19.9 :z 68.3 :color "#343334")
-                (edge-yz :y -21.5 :z 66.7 :color "#242424")
-                (edge-yz :y -21.5 :z 58.3 :color "#343334" :marking lower)
-                (edge-yz :y -32.9 :z 58.3 :color dark)
-                (edge-yz :y -34.5 :z 56.7 :color dark :drawing panel))))
+                (edge-yz :y -19.9 :z 68.3 :color housing-color :material housing-material)
+                (edge-yz :y -21.5 :z 66.7 :color housing-color :material housing-material)
+                (edge-yz :y -21.5 :z 58.3 :color housing-color :material housing-material :marking lower)
+                (edge-yz :y -32.9 :z 58.3 :color housing-color :material housing-material)
+                (edge-yz :y -34.5 :z 56.7 :color housing-color :material housing-material :relief panel))))
 
     (def din6 (din6-with-panel ()))
 
