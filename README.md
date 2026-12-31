@@ -33,7 +33,7 @@ The supplied renders determine the corner radius, grille pattern, connector posi
 
 ## TouchPanel
 
-The `panels.touch10` module exports `touch10` and the `touch-panel` constructor. The Touch10 STL assembly measures 258 × 176 × 37.5 mm including the four rear magnets. The two rear cover sections carry a 10 × 10 vent pattern. The visible glass measures 255 × 173 mm with a 15 mm border around a 225 × 143 mm display.
+The `panels.touch10` module exports `touch10` and the `touch-panel` constructor. The Touch10 STL assembly measures 258 × 176 × 37.5 mm including the four rear magnets. The two rear cover sections carry a 10 × 10 vent pattern. The side opening measures 33.2 × 13.2 mm. Two recessed RJ45 sockets sit behind it at a 16.6 mm pitch. The opening and board position follow the STL, while the port housings, contacts and LEDs are illustrative. Both frame ends have a 38 × 2 mm slot and a 2 mm round opening. The four silver magnets measure 20 × 3 mm each. The visible glass measures 255 × 173 mm with a 15 mm border around a 225 × 143 mm display.
 
 ```glue
 (def touch10 (touch-panel (texture-asset "panels/touch10/flow.jpg")))

@@ -1,18 +1,13 @@
 (module panels.touch10.back
-    (export back corners)
+    (export back)
+
+    (import components.rj45)
 
     (def (screw x y)
         (("#76716F" (:center (list x y) :radius 3))
          ("#2D2B2C" (:center (list x y) :radius 2.45))
          ("#54504E" (:center (list x y) :radius 1.65))
          ("#1E1D1D" (:center (list x y) :radius 0.9))))
-
-    (def (corner x y)
-        (("#898683" (:center (list x y) :radius 1.95))
-         ("#211F20" (:center (list x y) :radius 1.75))))
-
-    (def corners (foldl concat (corner 7.5 7.5) (
-        (corner 250.5 7.5) (corner 7.5 168.5) (corner 250.5 168.5))))
 
     (def columns (-40.05 -31.15 -22.25 -13.35 -4.45 4.45 13.35 22.25 31.15 40.05))
     (def (row center y)
@@ -29,28 +24,55 @@
         (row 60 37) (row 60 44.8) (row 60 52.6)
         (row 60 60.4) (row 60 68.2) (row 60 76))))
 
-    (def (cover width bottom top artwork)
+    (def (cover width bottom top rear front artwork)
         (extrude-x :width width :radius-z 4 :color "#555351"
             :profile (
-                (edge-yz :y bottom :z 3 :color "#635F5D" :drawing artwork)
-                (edge-yz :y top :z 3 :color "#5E5B59")
-                (edge-yz :y top :z 25 :color "#454342")
-                (edge-yz :y bottom :z 25 :color "#4B4947"))))
+                (edge-yz :y bottom :z rear :color "#635F5D" :drawing artwork)
+                (edge-yz :y top :z rear :color "#5E5B59")
+                (edge-yz :y top :z front :color "#454342")
+                (edge-yz :y bottom :z front :color "#4B4947"))))
+
+    (def (wall outline)
+        (place-part :z 7 :solid
+            (extrude-z :height 13.2 :color "#555351" :outline outline)))
+
+    (def (jack y)
+        (place-part :solid rj45-socket :x -59 :y y :z 7.059))
+
+    (def ports (assemble-parts
+        (wall ((-60 -50) (-60 -68) (-59.696 -69.531) (-58.828 -70.828)
+            (-57.531 -71.696) (-56 -72) (56 -72) (57.531 -71.696)
+            (58.828 -70.828) (59.696 -69.531) (60 -68) (60 -50)))
+        (wall ((-60 -16.8) (60 -16.8) (60 1) (59.696 2.531) (58.828 3.828)
+            (57.531 4.696) (56 5) (-56 5) (-57.531 4.696) (-58.828 3.828)
+            (-59.696 2.531) (-60 1)))
+        (wall ((-41 -50) (60 -50) (60 -16.8) (-41 -16.8)))
+        (place-part :z 7 :solid (extrude-z :height 13.2 :color "#121415"
+            :outline ((-42 -50) (-41 -50) (-41 -16.8) (-42 -16.8))))
+        (place-part :z 19.459 :solid (extrude-z :height 0.741
+            :outline ((-56.5 -50) (-42 -50) (-42 -16.8) (-56.5 -16.8))
+            :color "#32684C" :bottom "#26543A"))
+        (jack -49.2) (jack -32.6)))
 
     (def magnet
-        (revolve-z :profile (
-            (edge-yz :y 0 :z 0 :color "#52504E" :drawing (
-                ("#85827F" (:center (10 10) :radius 4.25))
-                ("#252425" (:center (10 10) :radius 3.75))
-                ("#41403F" (:center (10 10) :radius 2))))
-            (edge-yz :y 10 :z 0 :color "#393737")
-            (edge-yz :y 10 :z 3 :color "#494646"))))
+        (revolve-z :metallic true :profile (
+            (edge-yz :y 0 :z 0 :color "#CCD0D4" :drawing (
+                ("#75797B" (:center (9.7 9.7) :radius 3.75))
+                ("#35393B" (:center (9.7 9.7) :radius 2.25))
+                ("#17191B" ((8.3 9.7) (9 8.49) (10.4 8.49)
+                    (11.1 9.7) (10.4 10.91) (9 10.91)))))
+            (edge-yz :y 9.7 :z 0 :color "#F1F4F7")
+            (edge-yz :y 10 :z 0.3 :color "#A1A7AC")
+            (edge-yz :y 10 :z 2.7 :color "#E0E4E7")
+            (edge-yz :y 9.7 :z 3 :color "#ADB3B9"))))
 
     (def (mount x y) (place-part :solid magnet :x x :y y))
 
     (def back (assemble-parts
-        (cover 230 5 72 upper)
-        (cover 120 -72 5 lower)
+        (cover 230 5 72 3 25 upper)
+        (cover 120 -72 5 3 7 lower)
+        ports
+        (cover 120 -72 5 20.2 25 ())
         (mount -45.5 55) (mount 45.5 55)
         (mount -45.5 -55) (mount 45.5 -55)))
 )

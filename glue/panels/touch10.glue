@@ -3,14 +3,7 @@
 
     (import components.glass)
     (import panels.touch10.back)
-
-    (def frame
-        (extrude-x :width 258 :radius-z 11.5 :color "#595655"
-            :profile (
-                (edge-yz :y -88 :z 25 :color "#605D5C" :drawing corners)
-                (edge-yz :y 88 :z 25 :color "#605D5C")
-                (edge-yz :y 88 :z 37 :color "#948F8B")
-                (edge-yz :y -88 :z 37 :color "#494746"))))
+    (import panels.touch10.frame)
 
     (def (glass screen)
         (extrude-x :width 255 :radius-z 10 :color "#131414"
