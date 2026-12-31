@@ -1,0 +1,29 @@
+(module multimedia.soundbox.panel
+    (export panel)
+
+    (import components.rj45)
+
+    (def (rect left bottom right top)
+        ((list left bottom) (list right bottom) (list right top) (list left top)))
+
+    (def power (
+        ("#575453" (rect 129 16 139 24))
+        ("#575453" (:center (134 16) :radius 5))
+        ("#575453" (:center (134 24) :radius 5))
+        ("#131314" (rect 129.5 16 138.5 24))
+        ("#131314" (:center (134 16) :radius 4.5))
+        ("#131314" (:center (134 24) :radius 4.5))
+        ("#888789" (:center (134 16) :radius 1.5))
+        ("#888789" (:center (134 24) :radius 1.5))
+        ("#C2C0BE" (:center (134.25 16.25) :radius 1.1))
+        ("#C2C0BE" (:center (134.25 24.25) :radius 1.1))))
+
+    (def optical (
+        ("#191A19" (rect 43 24 54 35))
+        ("#414240" (rect 43.5 24.2 53.5 34.3))
+        ("#101110" (rect 44.4 25.3 52.5 33.2))
+        ("#242524" ((45.4 26.4) (45.4 31.7) (46.6 32.7)
+                    (52.5 32.7) (52.5 25.4) (46.6 25.4)))))
+
+    (def panel (concat (rj45 24.5 25) (concat optical power)))
+)

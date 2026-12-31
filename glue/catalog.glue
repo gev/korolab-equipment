@@ -9,6 +9,7 @@
     (import dins.srv)
     (import sensors.doppler)
     (import sensors.lkg)
+    (import multimedia.soundbox)
 
     (def models (
         (:name "DIM12" :solid dim12)
@@ -20,5 +21,6 @@
         (:name "Doppler 1" :solid doppler1)
         (:name "Doppler 5" :solid doppler5)
         (:name "LKG" :solid lkg)
+        (:name "SoundBox" :solid soundbox)
     ))
 )

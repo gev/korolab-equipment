@@ -25,6 +25,12 @@ Both Doppler models use one base with two mounting clips, two screw tips and thr
 
 LKG has a red ring with a 15 mm inner diameter and a 21 mm outer diameter. The rear face shows the cable outlet. The STL assembly omits the cable.
 
+## Audio
+
+[SoundBox 4|50](https://korolab.pro/audio-multi-room) is available as `soundbox` in `multimedia.soundbox`. The enclosure uses the published dimensions of 160 × 160 × 40 mm. Four two-pole speaker plugs extend the depth to 171.49 mm. They use the same `terminal` component as the DIN modules.
+
+The supplied renders determine the corner radius, grille pattern, connector positions and lid lettering. Each grille has 57 hexagonal openings drawn on the lid. Hiding the lettering preserves both grilles, the speaker plugs and the rear panel artwork.
+
 ## Components
 
 - `glue/components/din6.glue` defines the stepped enclosure as a single closed profile. The model takes a width, indicator colors and artwork for three faces. The optional side panel carries the RJ45 drawing on Hub4 and SRV. The `din6-row` helper places three, five or six two-pole blocks at 12 mm intervals.
@@ -42,4 +48,4 @@ The DIN dimensions come from the Relay12, DIM12 and MIX12_6 v16, LED12 and SRV v
 
 All DIN modules use the same terminal blocks with an 11.49 mm projection beyond the enclosure. Each DIN module measures 110 × 91.98 × 68.3 mm including the terminals. Terminal positions along the rail and mounting heights follow each assembly.
 
-The models omit circuit boards, cutouts, seams, internal cavities and fine relief. The RJ45 port is a drawing on the side wall. Its 15 × 12.5 mm outline follows the STL opening. The supplied renders provide the colors and the port details. Label contours come from the STL faces recessed by 0.01 mm. Hiding the labels leaves the indicator, terminals and port visible.
+The models omit circuit boards, cutouts, seams, internal cavities and fine relief. The RJ45 port is a drawing on the side wall. Its 15 × 12.5 mm outline follows the STL opening. The supplied renders provide the colors and the port details. DIN and sensor label contours come from the STL faces recessed by 0.01 mm. The SoundBox label follows the top view in the supplied renders. Hiding the labels leaves the indicator, terminals and port visible.
