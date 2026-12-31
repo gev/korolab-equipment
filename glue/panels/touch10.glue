@@ -1,6 +1,7 @@
 (module panels.touch10
     (export touch-panel touch10)
 
+    (import components.glass)
     (import panels.touch10.back)
 
     (def frame
@@ -17,7 +18,8 @@
                 (edge-yz :y -86.5 :z 37 :color "#090909")
                 (edge-yz :y 86.5 :z 37 :color "#181819")
                 (edge-yz :y 86.5 :z 37.5 :color "#050506"
-                    :image screen :inset (15 15 15 15))
+                    :image screen :inset (15 15 15 15)
+                    :reflection (glass-reflection 255 173))
                 (edge-yz :y -86.5 :z 37.5 :color "#181819"))))
 
     (def (touch-panel screen)

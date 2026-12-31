@@ -1,0 +1,7 @@
+(module components.glass
+    (export glass-reflection)
+
+    (def (glass-reflection width height)
+        (def center (list (* -0.51 width) (* 0.34 height)))
+        (("#B8D5EF10" (:center center :radius (* 1.18 width)))))
+)

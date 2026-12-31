@@ -1,0 +1,19 @@
+(module switches.geometry
+    (export move circle quarter rounded-square)
+
+    (def (move x y points)
+        (def (shift p) (list (+ x (head p)) (+ y (head (tail p)))))
+        (map shift points))
+
+    (def (circle radius center) (:center center :radius radius))
+
+    (def (quarter p) (list (- 0 (head (tail p))) (head p)))
+    (def (rounded-square half radius)
+        (def a (- half radius))
+        (def b (+ a (* 0.383 radius)))
+        (def c (+ a (* 0.707 radius)))
+        (def d (+ a (* 0.924 radius)))
+        (def arc ((list half a) (list d b) (list c c) (list b d) (list a half)))
+        (def side (concat arc (map quarter arc)))
+        (concat side (map quarter (map quarter side))))
+)

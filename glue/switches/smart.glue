@@ -1,0 +1,14 @@
+(module switches.smart
+    (export smart smart-2g smart-4g smart-4gd smart-6g)
+
+    (import switches.bottom)
+    (import switches.glass)
+
+    (def (smart base head-unit)
+        (assemble-parts base (place-part :solid head-unit :z 18.39)))
+
+    (def smart-2g (smart bottom top-2g))
+    (def smart-4g (smart bottom top-4g))
+    (def smart-4gd (smart bottom top-4gd))
+    (def smart-6g (smart bottom top-6g))
+)

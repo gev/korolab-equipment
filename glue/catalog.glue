@@ -12,6 +12,7 @@
     (import multimedia.soundbox)
     (import panels.touch10)
     (import heating.mix-h)
+    (import switches.smart)
 
     (def models (
         (:name "DIM12" :solid dim12)
@@ -26,5 +27,9 @@
         (:name "SoundBox" :solid soundbox)
         (:name "TouchPanel" :solid touch10)
         (:name "MIX-H" :solid mix-h)
+        (:name "Smart 2G" :solid smart-2g)
+        (:name "Smart 4G" :solid smart-4g)
+        (:name "Smart 4GD" :solid smart-4gd)
+        (:name "Smart 6G" :solid smart-6g)
     ))
 )

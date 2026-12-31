@@ -56,6 +56,32 @@ The supplied Flow screenshot is cropped to the window contents and resized to 11
 - SRV has a green indicator, four upper blocks labeled 1W, DI, PWM and LA, four RSM blocks labeled A/B/G and a 24 V connector. Its Ethernet port sits on the side wall above the RSM blocks.
 - `glue/catalog.glue` lists the models in display and export order. `glue/main.glue` opens DIM12 in a single 3D view above a horizontal strip of flat previews. Selecting another model preserves the camera angle and zoom.
 
+## Glass switches
+
+The gallery contains four assemblies. Each combines the same `switches.bottom` base with a removable head from `switches.glass`. The base and heads can also be exported individually.
+
+| Assembly | `switches.smart` | `switches.glass` | Head constructor |
+| --- | --- | --- | --- |
+| Smart 2G | `smart-2g` | `top-2g` | `glass-2g` |
+| Smart 4G | `smart-4g` | `top-4g` | `glass-4g` |
+| Smart 4GD | `smart-4gd` | `top-4gd` | `glass-4gd` |
+| Smart 6G | `smart-6g` | `top-6g` | `glass-6g` |
+
+Each constructor accepts a glass color and a button backlight color. The catalog uses black glass and ivory backlighting. The temperature display and status indicators on the 4GD keep their own colors.
+
+```glue
+(import switches.bottom)
+(import switches.glass)
+(import switches.smart)
+
+(def blue-on-white (glass-4g white "#386889"))
+(def example (smart bottom blue-on-white))
+```
+
+The Smart 4GD and Smart 6G STL assemblies share the same 94.4 × 94.4 × 29.5 mm base. The 100 × 100 × 4 mm glass and the connector fit give an overall depth of 33.5 mm. The 2G and 4G use the same envelope and the button layouts from the supplied renders. The rear legends follow the STL contours. Contact details are simplified for visualization.
+
+The glass on the switches and TouchPanel shares one subtle reflection. It moves with the viewing angle in Flutter. SVG uses the front view, and GLB uses the viewer's lighting.
+
 ## Dimensions and colors
 
 The DIN dimensions come from the Relay12, DIM12 and MIX12_6 v16, LED12 and SRV v17, and Hub4 v18 STL assemblies. Sensor profiles come from the Doppler, Doppler5 and LKG STL assemblies. All distances are in millimeters. The origin is centered in the rear bounding plane. X runs to the right, Y points up and Z points toward the viewer.
