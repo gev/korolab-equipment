@@ -80,7 +80,7 @@ Each constructor accepts a glass color and a button backlight color. The Flutter
 
 The Smart 4GD and Smart 6G STL assemblies share the same 94.4 × 94.4 × 29.5 mm base. The 100 × 100 × 4 mm glass and the connector fit give an overall depth of 33.5 mm. The 2G and 4G use the same envelope and the button layouts from the supplied renders. The rear legends follow the STL contours. Contact details are simplified for visualization.
 
-The glass on the switches and TouchPanel shares one subtle reflection. It moves with the viewing angle in Flutter. SVG uses the front view, and GLB uses the viewer's lighting.
+The switches and TouchPanel declare `:material "glass"` on the front face. The 3D viewer supplies the lights and reflections. Flat previews and SVG exports keep the artwork free of highlights.
 
 ## Dimensions and colors
 

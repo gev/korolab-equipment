@@ -12,7 +12,8 @@
     (def (stage items name)
         (def item (find (\ (model) (== model.name name)) items))
         (repaint-boundary
-            :child (scene-3d :solid item.solid :yaw 26 :pitch 32 :distance 5.5)))
+            :child (scene-3d :solid item.solid :yaw 26 :pitch 32
+                :distance 6.2 :center-y 0.39)))
 
     (def (tile item content active)
         (choice-chip
@@ -21,9 +22,11 @@
             :choice-chip-on-selected (\ (_) (write selected item.name))))
 
     (def (preview item)
-        (def front (sized-box :width 120 :height 90
-            :child (repaint-boundary
-                :child (drawing-2d :solid item.solid))))
+        (def front (padding
+            :padding (edge-insets-symmetric :horizontal 0 :vertical 6)
+            :child (sized-box :width 120 :height 90
+                :child (repaint-boundary
+                    :child (drawing-2d :solid item.solid)))))
         (def content (column
             :main-axis-size main-axis-size.min
             :spacing 6
@@ -44,11 +47,12 @@
         (def items (if (== current-theme.color-scheme.brightness brightness.dark)
             dark-models light-models))
         (material
-            :child (column
-                :cross-axis-alignment cross-axis-alignment.stretch
+            :child (stack
                 :children (
-                    (expanded :child (listen (stage items) selected))
-                    (strip items)
+                    (positioned :top 0 :left 0 :right 0 :bottom 0
+                        :child (listen (stage items) selected))
+                    (positioned :left 0 :right 0 :bottom 0
+                        :child (strip items))
                 ))))
 
     (def (index-route args)

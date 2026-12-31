@@ -2,7 +2,6 @@
     (export top-2g top-4g top-4gd top-6g glass-2g glass-4g glass-4gd glass-6g
         black white milk ivory)
 
-    (import components.glass)
     (import switches.geometry)
     (import switches.glass.icons)
 
@@ -50,7 +49,7 @@
                 (edge-yz :y -50 :z 11.11 :color "#16171A")
                 (edge-yz :y 50 :z 11.11 :color edge)
                 (edge-yz :y 50 :z 15.11 :color color
-                    :drawing bevel :marking buttons :reflection (glass-reflection 100 100))
+                    :drawing bevel :marking buttons :material "glass")
                 (edge-yz :y -50 :z 15.11 :color edge))))
         (assemble-parts body glass))
 
