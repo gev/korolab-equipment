@@ -1,0 +1,36 @@
+(module sensors.doppler.plug
+    (export plug2 plug4 plug6)
+
+    (def (port x)
+        ("#21583E" (
+            (list (- x 1.518) 0.366) (list (+ x 1.518) 0.366)
+            (list (+ x 1.518) 4.371) (list (- x 1.518) 4.371))))
+
+    (def (screw x)
+        ("#939593" (:center (list x 2.5) :radius 1.435)))
+
+    (def (plug width ports screws)
+        (extrude-x :width width :color "#469F70"
+            :profile (
+                (edge-yz :y 5.484 :z 0 :color "#60CF99" :drawing ports)
+                (edge-yz :y 11.1 :z 0 :color "#51B580")
+                (edge-yz :y 11.1 :z 7.9 :color "#469F70")
+                (edge-yz :y 10.6 :z 8.4 :color "#3D9365")
+                (edge-yz :y 10.6 :z 8.8 :color "#469F70")
+                (edge-yz :y 1.6 :z 8.8 :color "#419D6E")
+                (edge-yz :y 1.6 :z 7.9 :color "#419D6E")
+                (edge-yz :y 0 :z 7.9 :color "#50B57F" :drawing screws)
+                (edge-yz :y 0 :z 1.1 :color "#7BDAAE")
+                (edge-yz :y 0.7 :z 1.1 :color "#469F70")
+                (edge-yz :y 0.7 :z 2.1 :color "#60CF99")
+                (edge-yz :y 4.885 :z 2.1 :color "#50B57F")
+                (edge-yz :y 4.885 :z 0.62 :color "#7BDAAE"))))
+
+    (def (pair f) ((f 2.3) (f 6.11)))
+    (def (four f) ((f 2.3) (f 6.11) (f 9.92) (f 13.73)))
+    (def (six f) ((f 2.3) (f 6.11) (f 9.92) (f 13.73) (f 17.54) (f 21.35)))
+
+    (def plug2 (plug 8.41 (pair port) (pair screw)))
+    (def plug4 (plug 16.03 (four port) (four screw)))
+    (def plug6 (plug 23.65 (six port) (six screw)))
+)

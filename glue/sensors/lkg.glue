@@ -1,0 +1,21 @@
+(module sensors.lkg
+    (export lkg)
+
+    (def back (
+        ("#525553" (:center (14 19) :radius 1.5))
+        ("#EBE9E8" (:center (19 19) :radius 2))))
+
+    (def lkg
+        (revolve-z :profile (
+            (edge-yz :y 0 :z 0 :color "#A9AAAC" :drawing back)
+            (edge-yz :y 19 :z 0 :color "#C9C8C7")
+            (edge-yz :y 19 :z 1.5 :color "#86888A")
+            (edge-yz :y 18 :z 1.5 :color "#A9AAAC")
+            (edge-yz :y 18 :z 11 :color "#929296")
+            (edge-yz :y 19 :z 11 :color "#C9C8C7")
+            (edge-yz :y 19 :z 12.5 :color "#B2B1B1")
+            (edge-yz :y 10.55 :z 12.5 :color "#C8B5B6")
+            (edge-yz :y 10.5 :z 12.5 :color "#FE9292")
+            (edge-yz :y 7.5 :z 12.5 :color "#C8B5B6")
+            (edge-yz :y 7.45 :z 12.5 :color "#B4ADAE"))))
+)

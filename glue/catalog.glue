@@ -7,6 +7,8 @@
     (import dins.led12)
     (import dins.mix12_6)
     (import dins.srv)
+    (import sensors.doppler)
+    (import sensors.lkg)
 
     (def models (
         (:name "DIM12" :solid dim12)
@@ -15,5 +17,8 @@
         (:name "LED12" :solid led12)
         (:name "MIX12_6" :solid mix12_6)
         (:name "SRV" :solid srv)
+        (:name "Doppler 1" :solid doppler1)
+        (:name "Doppler 5" :solid doppler5)
+        (:name "LKG" :solid lkg)
     ))
 )

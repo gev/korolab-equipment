@@ -2,6 +2,8 @@
 
 The Flutter gallery and the Haskell exporter share the same Glue models in `glue/`.
 
+## DIN modules
+
 | Model | Module | Value | Upper row | Lower row | Contacts |
 | --- | --- | --- | --- | --- | ---: |
 | DIM12 | `dins.dim12` | `dim12` | 6 × 2P | 5 × 2P, 3P for 12/L/N, 4P for RSS | 29 |
@@ -10,6 +12,18 @@ The Flutter gallery and the Haskell exporter share the same Glue models in `glue
 | LED12 | `dins.led12` | `led12` | 6 × 2P | 6 × 2P, 4P for RSS | 28 |
 | MIX12_6 | `dins.mix12_6` | `mix12_6` | 3 × 6P | 6 × 2P, 4P for RSS | 34 |
 | SRV | `dins.srv` | `srv` | 3P, 6P, 6P, 4P | 4 × 3P, 2P for 24 V | 33 |
+
+## Sensors
+
+| Model | Module | Value | Diameter × height |
+| --- | --- | --- | --- |
+| Doppler 1 | `sensors.doppler` | `doppler1` | 78.8 × 35.4 mm |
+| Doppler 5 | `sensors.doppler` | `doppler5` | 78.8 × 57 mm |
+| LKG | `sensors.lkg` | `lkg` | 38 × 12.5 mm |
+
+Both Doppler models use one base with two mounting clips, two screw tips and three rear plugs at 3.81 mm pitch. Their rear labels match in the two STL assemblies. The flat and conical heads meet the base at the same height of 32 mm. The conical head accounts for the 1 mm difference between the source assemblies.
+
+LKG has a red ring with a 15 mm inner diameter and a 21 mm outer diameter. The rear face shows the cable outlet. The STL assembly omits the cable.
 
 ## Components
 
@@ -24,8 +38,8 @@ The Flutter gallery and the Haskell exporter share the same Glue models in `glue
 
 ## Dimensions and colors
 
-Dimensions come from the DINS Relay12, DIM12 and MIX12_6 v16, LED12 and SRV v17, and Hub4 v18 STL assemblies. All distances are in millimeters. The origin is at the center of the rear face. X runs along the rail, Y points up and Z points toward the viewer.
+The DIN dimensions come from the Relay12, DIM12 and MIX12_6 v16, LED12 and SRV v17, and Hub4 v18 STL assemblies. Sensor profiles come from the Doppler, Doppler5 and LKG STL assemblies. All distances are in millimeters. The origin is centered in the rear bounding plane. X runs to the right, Y points up and Z points toward the viewer.
 
-All models use the same terminal blocks with an 11.49 mm projection beyond the enclosure. Each model measures 110 × 91.98 × 68.3 mm including the terminals. Terminal positions along the rail and mounting heights follow each assembly.
+All DIN modules use the same terminal blocks with an 11.49 mm projection beyond the enclosure. Each DIN module measures 110 × 91.98 × 68.3 mm including the terminals. Terminal positions along the rail and mounting heights follow each assembly.
 
 The models omit circuit boards, cutouts, seams, internal cavities and fine relief. The RJ45 port is a drawing on the side wall. Its 15 × 12.5 mm outline follows the STL opening. The supplied renders provide the colors and the port details. Label contours come from the STL faces recessed by 0.01 mm. Hiding the labels leaves the indicator, terminals and port visible.
