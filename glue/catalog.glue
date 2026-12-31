@@ -1,5 +1,5 @@
 (module catalog
-    (export models)
+    (export models models-with-glass)
 
     (import dins.dim12)
     (import dins.relay12)
@@ -12,9 +12,11 @@
     (import multimedia.soundbox)
     (import panels.touch10)
     (import heating.mix-h)
+    (import switches.bottom)
+    (import switches.glass)
     (import switches.smart)
 
-    (def models (
+    (def equipment (
         (:name "DIM12" :solid dim12)
         (:name "Relay12" :solid relay12)
         (:name "Hub4" :solid hub4)
@@ -27,9 +29,17 @@
         (:name "SoundBox" :solid soundbox)
         (:name "TouchPanel" :solid touch10)
         (:name "MIX-H" :solid mix-h)
-        (:name "Smart 2G" :solid smart-2g)
-        (:name "Smart 4G" :solid smart-4g)
-        (:name "Smart 4GD" :solid smart-4gd)
-        (:name "Smart 6G" :solid smart-6g)
     ))
+
+    (def (models-with-glass color backlight)
+        (def (device name make-top)
+            (:name name :solid (smart bottom (make-top color backlight))))
+        (concat equipment (
+            (device "Smart 2G" glass-2g)
+            (device "Smart 4G" glass-4g)
+            (device "Smart 4GD" glass-4gd)
+            (device "Smart 6G" glass-6g)
+        )))
+
+    (def models (models-with-glass black ivory))
 )

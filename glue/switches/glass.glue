@@ -1,6 +1,6 @@
 (module switches.glass
     (export top-2g top-4g top-4gd top-6g glass-2g glass-4g glass-4gd glass-6g
-        black white ivory)
+        black white milk ivory)
 
     (import components.glass)
     (import switches.geometry)
@@ -8,6 +8,7 @@
 
     (def black "#07090D")
     (def white "#E5E8EB")
+    (def milk "#C9C8C4")
     (def ivory "#F9EFA9")
 
     (def (row y)
@@ -43,7 +44,7 @@
         ("#B9DDFF21" ((0 99.45) (99.5 99.45) (100 100) (0 100)))))
 
     (def (top body color buttons)
-        (def edge (if (== color white) "#A9B6BE" "#20262D"))
+        (def edge (if (or (== color white) (== color milk)) "#A9B6BE" "#20262D"))
         (def glass (extrude-x :width 100 :radius-z 2 :color edge
             :profile (
                 (edge-yz :y -50 :z 11.11 :color "#16171A")

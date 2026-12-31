@@ -67,7 +67,7 @@ The gallery contains four assemblies. Each combines the same `switches.bottom` b
 | Smart 4GD | `smart-4gd` | `top-4gd` | `glass-4gd` |
 | Smart 6G | `smart-6g` | `top-6g` | `glass-6g` |
 
-Each constructor accepts a glass color and a button backlight color. The catalog uses black glass and ivory backlighting. The temperature display and status indicators on the 4GD keep their own colors.
+Each constructor accepts a glass color and a button backlight color. The Flutter gallery follows the current theme with milky gray glass in light mode, black glass in dark mode and white button backlighting in both. The standalone models and server exports use black glass and ivory backlighting. The temperature display and status indicators on the 4GD keep their own colors.
 
 ```glue
 (import switches.bottom)

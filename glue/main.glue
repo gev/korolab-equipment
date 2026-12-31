@@ -2,18 +2,23 @@
     (export main)
 
     (import catalog)
+    (import switches.glass)
 
-    (def selected (local-state (head models)))
+    (def light-models (models-with-glass milk "#FFFFFF"))
+    (def dark-models (models-with-glass black "#FFFFFF"))
+    (def first-model (head models))
+    (def selected (local-state first-model.name))
 
-    (def (stage item)
+    (def (stage items name)
+        (def item (find (\ (model) (== model.name name)) items))
         (repaint-boundary
             :child (scene-3d :solid item.solid :yaw 26 :pitch 32 :distance 5.5)))
 
     (def (tile item content active)
         (choice-chip
             :label content
-            :choice-chip-selected (== active.name item.name)
-            :choice-chip-on-selected (\ (_) (write selected item))))
+            :choice-chip-selected (== active item.name)
+            :choice-chip-on-selected (\ (_) (write selected item.name))))
 
     (def (preview item)
         (def front (sized-box :width 120 :height 90
@@ -36,12 +41,14 @@
                     :children (map preview items)))))
 
     (def (screen args)
+        (def items (if (== current-theme.color-scheme.brightness brightness.dark)
+            dark-models light-models))
         (material
             :child (column
                 :cross-axis-alignment cross-axis-alignment.stretch
                 :children (
-                    (expanded :child (listen stage selected))
-                    (strip models)
+                    (expanded :child (listen (stage items) selected))
+                    (strip items)
                 ))))
 
     (def (index-route args)
