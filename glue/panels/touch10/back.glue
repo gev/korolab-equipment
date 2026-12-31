@@ -1,0 +1,56 @@
+(module panels.touch10.back
+    (export back corners)
+
+    (def (screw x y)
+        (("#76716F" (:center (list x y) :radius 3))
+         ("#2D2B2C" (:center (list x y) :radius 2.45))
+         ("#54504E" (:center (list x y) :radius 1.65))
+         ("#1E1D1D" (:center (list x y) :radius 0.9))))
+
+    (def (corner x y)
+        (("#898683" (:center (list x y) :radius 1.95))
+         ("#211F20" (:center (list x y) :radius 1.75))))
+
+    (def corners (foldl concat (corner 7.5 7.5) (
+        (corner 250.5 7.5) (corner 7.5 168.5) (corner 250.5 168.5))))
+
+    (def columns (-40.05 -31.15 -22.25 -13.35 -4.45 4.45 13.35 22.25 31.15 40.05))
+    (def (row center y)
+        (def (vent x) ("#242324" (:center (list (+ center x) y) :radius 1)))
+        (map vent columns))
+
+    (def upper (foldl concat (screw 28.475 4) (
+        (screw 201.525 4) (screw 28.475 63) (screw 201.525 63)
+        (screw 84.6 63) (screw 145.4 63)
+        (row 115 6.8) (row 115 14.6) (row 115 22.4) (row 115 30.2))))
+
+    (def lower (foldl concat (screw 29.6 4) (
+        (screw 90.4 4)
+        (row 60 37) (row 60 44.8) (row 60 52.6)
+        (row 60 60.4) (row 60 68.2) (row 60 76))))
+
+    (def (cover width bottom top artwork)
+        (extrude-x :width width :radius-z 4 :color "#555351"
+            :profile (
+                (edge-yz :y bottom :z 3 :color "#635F5D" :drawing artwork)
+                (edge-yz :y top :z 3 :color "#5E5B59")
+                (edge-yz :y top :z 25 :color "#454342")
+                (edge-yz :y bottom :z 25 :color "#4B4947"))))
+
+    (def magnet
+        (revolve-z :profile (
+            (edge-yz :y 0 :z 0 :color "#52504E" :drawing (
+                ("#85827F" (:center (10 10) :radius 4.25))
+                ("#252425" (:center (10 10) :radius 3.75))
+                ("#41403F" (:center (10 10) :radius 2))))
+            (edge-yz :y 10 :z 0 :color "#393737")
+            (edge-yz :y 10 :z 3 :color "#494646"))))
+
+    (def (mount x y) (place-part :solid magnet :x x :y y))
+
+    (def back (assemble-parts
+        (cover 230 5 72 upper)
+        (cover 120 -72 5 lower)
+        (mount -45.5 55) (mount 45.5 55)
+        (mount -45.5 -55) (mount 45.5 -55)))
+)

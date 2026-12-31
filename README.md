@@ -29,7 +29,21 @@ LKG has a red ring with a 15 mm inner diameter and a 21 mm outer diameter. The r
 
 [SoundBox 4|50](https://korolab.pro/audio-multi-room) is available as `soundbox` in `multimedia.soundbox`. The enclosure uses the published dimensions of 160 × 160 × 40 mm. Four two-pole speaker plugs extend the depth to 171.49 mm. They use the same `terminal` component as the DIN modules.
 
-The supplied renders determine the corner radius, grille pattern, connector positions and lid lettering. The lid and base share the same two 57-hole grilles. A single opening pattern reveals two circuit boards. Each board has traces on both sides and two raised chips. The board dimensions, component placement and trace patterns are illustrative. Hiding the lettering preserves the grilles, electronics, speaker plugs and rear panel artwork.
+The supplied renders determine the corner radius, grille pattern, connector positions and lid lettering. The lid and base share the same two 57-hole grilles. A single opening pattern reveals two circuit boards. Each board has traces on both sides and two raised chips. The board dimensions, component placement and trace patterns are illustrative.
+
+## TouchPanel
+
+The `panels.touch10` module exports `touch10` and the `touch-panel` constructor. The Touch10 STL assembly measures 258 × 176 × 37.5 mm including the four rear magnets. The two rear cover sections carry a 10 × 10 vent pattern. The visible glass measures 255 × 173 mm with a 15 mm border around a 225 × 143 mm display.
+
+```glue
+(def touch10 (touch-panel (texture-asset "panels/touch10/flow.jpg")))
+```
+
+The supplied Flow screenshot is cropped to the window contents and resized to 1125 × 715 pixels. The image already matches the display aspect ratio. Replacing it leaves the geometry unchanged.
+
+## Heating
+
+`heating.mix-h` exports the closed MIX-H controller as `mix-h`. The 190 × 59 × 42.1 mm enclosure has 5 mm corner radii. The cover and base STL files define the dimensions and the four mounting recesses. The lettering follows the contours on the lid. Face artwork represents the screw wells and the seam. The manifold, mounting hardware and internal terminals are omitted.
 
 ## Components
 
@@ -48,4 +62,4 @@ The DIN dimensions come from the Relay12, DIM12 and MIX12_6 v16, LED12 and SRV v
 
 All DIN modules use the same terminal blocks with an 11.49 mm projection beyond the enclosure. Each DIN module measures 110 × 91.98 × 68.3 mm including the terminals. Terminal positions along the rail and mounting heights follow each assembly.
 
-The DIN and sensor models omit circuit boards, cutouts, seams, internal cavities and fine relief. The RJ45 port is a drawing on the side wall. Its 15 × 12.5 mm outline follows the STL opening. The supplied renders provide the colors and the port details. DIN and sensor label contours come from the STL faces recessed by 0.01 mm. The SoundBox label follows the top view in the supplied renders. Hiding the labels leaves the indicator, terminals and port visible.
+The DIN and sensor models omit circuit boards, cutouts, seams, internal cavities and fine relief. The RJ45 port is a drawing on the side wall. Its 15 × 12.5 mm outline follows the STL opening. The supplied renders provide the colors and the port details. DIN and sensor label contours come from the STL faces recessed by 0.01 mm. The SoundBox label follows the top view in the supplied renders.

@@ -10,6 +10,8 @@
     (import sensors.doppler)
     (import sensors.lkg)
     (import multimedia.soundbox)
+    (import panels.touch10)
+    (import heating.mix-h)
 
     (def models (
         (:name "DIM12" :solid dim12)
@@ -22,5 +24,7 @@
         (:name "Doppler 5" :solid doppler5)
         (:name "LKG" :solid lkg)
         (:name "SoundBox" :solid soundbox)
+        (:name "TouchPanel" :solid touch10)
+        (:name "MIX-H" :solid mix-h)
     ))
 )
