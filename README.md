@@ -43,7 +43,7 @@ The supplied Flow screenshot is cropped to the window contents and resized to 11
 
 ## Heating
 
-`heating.mix-h` exports the closed MIX-H controller as `mix-h`. The 190 × 59 × 42.1 mm enclosure has 5 mm corner radii. The cover and base STL files define the dimensions and the four mounting recesses. The lettering follows the contours on the lid. Face artwork represents the screw wells and the seam. The manifold, mounting hardware and internal terminals are omitted.
+`heating.mix-h` exports the closed MIX-H controller as `mix-h`. The 190 × 59 × 42.1 mm enclosure has 5 mm corner radii. The rear cable entry widens from 150 mm to 162 mm at the edge. The base has nine mounting holes. Each of the four lid bores has a 6.6 mm counterbore 16 mm deep and a 3.3 mm passage below it. The lid lettering follows the STL contours. The PCB and nine simplified terminal blocks follow their positions in the assembly. The inner shield is omitted to keep the terminals visible through the cable opening. The manifold and external hardware are omitted.
 
 ## Components
 

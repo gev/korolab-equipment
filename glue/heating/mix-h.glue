@@ -19,50 +19,131 @@
              (103.3543 15.6758) (102.147 15.6758) (102.147 12.9984) (100.8303 12.9984))
         ))))
 
-    (def (well x y)
-        (("#5A5552" (:center (list x (+ y 0.12)) :radius 3.34))
-         ("#100F10" (:center (list x y) :radius 3.3))
-         ("#09090A" (:center (list x (+ y 0.55)) :radius 2.65))))
+    (def (hole r xy) (:center xy :radius r))
+    (def corners ((-88 22.5) (88 22.5) (-88 -22.5) (88 -22.5)))
+    (def mounts ((-87.1 -11.9) (-87.1 11.9) (0 4.85) (87.1 -11.9) (87.1 11.9)))
+    (def clamp-holes (map (hole 1.8) ((-81 -20.5) (81 -20.5) (-81 6.5) (81 6.5))))
 
-    (def lid (concat
-        (concat (well 7 7) (well 183 7))
-        (concat (well 7 52) (well 183 52))))
+    (def right-end (
+        (90 -29.5) (91.294 -29.33) (92.5 -28.83) (93.536 -28.036)
+        (94.33 -27) (94.83 -25.794) (95 -24.5) (95 24.5)
+        (94.83 25.794) (94.33 27) (93.536 28.036) (92.5 28.83)
+        (91.294 29.33) (90 29.5)))
 
-    (def (mount x y)
-        (("#686260" (:center (list x y) :radius 2.5))
-         ("#151414" (:center (list x y) :radius 2.1))))
+    (def (opposite xy) (list (- 0 (head xy)) (- 0 (head (tail xy)))))
+    (def perimeter (concat right-end (map opposite right-end)))
+    (def base-outline (concat perimeter (
+        (-81 -29.5) (-75 -23.5) (-75 -19.5) (-74.772 -18.352)
+        (-74.121 -17.379) (-73.148 -16.728) (-72 -16.5)
+        (72 -16.5) (73.148 -16.728) (74.121 -17.379) (74.772 -18.352)
+        (75 -19.5) (75 -23.5) (81 -29.5))))
 
-    (def back (foldl concat (
-        ("#211F1F" ((14 0) (176 0) (170 6) (170 10) (169.6 11.5)
-            (168.5 12.6) (167 13) (23 13) (21.5 12.6) (20.4 11.5) (20 10) (20 6)))
-        ("#181717" (:center (14 9) :radius 1.8))
-        ("#181717" (:center (176 9) :radius 1.8))
-        ("#181717" (:center (14 36) :radius 1.8))
-        ("#181717" (:center (176 36) :radius 1.8))) (
-        (mount 7.9 17.6) (mount 7.9 41.4)
-        (mount 95 34.35)
-        (mount 182.1 17.6) (mount 182.1 41.4))))
+    (def base
+        (extrude-z :height 2.5 :outline base-outline
+            :holes (concat (map (hole 2.5) mounts) clamp-holes)
+            :color "#272425" :bottom "#393635" :top "#242223"))
 
-    (def (band color a b)
-        (list color ((list 5 a) (list 185 a) (list 185 b) (list 5 b))))
+    (def rim
+        (extrude-z :height 4.5 :outline base-outline
+            :holes (((-92 -14) (92 -14) (92 16.5) (83.6 16.5) (83.6 15.25)
+                    (81.25 17.17) (79.88 19.68) (79.4 22.5) (79.4 23.6)
+                    (-79.4 23.6) (-79.4 22.5) (-79.88 19.68) (-81.25 17.17)
+                    (-83.6 15.25) (-83.6 16.5) (-92 16.5))
+                (hole 1.8 (-81 -20.5)) (hole 1.8 (81 -20.5)))
+            :color "#343132" :top "#201F20"))
 
-    (def front-wall (
-        (band "#544D4A" 0 0.25)
-        (band "#211F20" 35 35.25)
-        (band "#353232" 35.25 42.1)
-        ("#211F1F" ((20 36.1) (170 36.1) (176 42.1) (14 42.1)))))
+    (def (sleeve outer inner height color top)
+        (extrude-z :outline (hole outer (0 0)) :height height
+            :holes (list (hole inner (0 0))) :color color :top top))
 
-    (def rear-wall (
-        (band "#353232" 0 7)
-        (band "#211F20" 7 7.25)
-        (band "#544D4A" 41.85 42.1)))
+    (def spacer (sleeve 3.5 1.6 4.5 "#211F20" "#232122"))
 
-    (def mix-h
-        (extrude-x :width 190 :radius-z 5 :color "#312F2F"
+    (def (place-at solid z points)
+        (def (at xy) (place-part :solid solid :x (head xy) :y (head (tail xy)) :z z))
+        (def (add parts xy) (assemble-parts parts (at xy)))
+        (foldl add (at (head points)) (tail points)))
+
+    (def board
+        (extrude-z :height 1.6 :color "#32684C" :bottom "#22583F" :top "#2D7853"
+            :holes (map (hole 1.6) mounts)
+            :outline ((-90.3 -13) (-89.7 -14.4) (-88.3 -15) (88.3 -15)
+                (89.7 -14.4) (90.3 -13) (90.3 12.9) (89.7 14.3)
+                (88 14.9) (85.13 15.47) (82.7 17.1) (81.07 19.53) (80.5 22.4)
+                (80 24.1) (78.5 24.7) (-78.5 24.7) (-80 24.1) (-80.5 22.4)
+                (-81.07 19.53) (-82.7 17.1) (-85.13 15.47) (-88 14.9)
+                (-89.7 14.3) (-90.3 12.9))))
+
+    (def (port pitch)
+        (def x (* 0.5 pitch))
+        (("#1D563E" ((list 0.45 2.6) (list (- pitch 0.45) 2.6)
+            (list (- pitch 0.45) 6.5) (list 0.45 6.5)))
+         ("#101C19" (hole (* pitch 0.31) (list x 4.55)))
+         ("#959889" ((list (- x 0.85) 5.2) (list (+ x 0.85) 5.2)
+            (list (+ x 0.85) 5.65) (list (- x 0.85) 5.65)))))
+
+    (def (terminal poles pitch depth height)
+        (extrude-x :width (* poles pitch) :color "#2D7854"
             :profile (
-                (edge-yz :y -29.5 :z 0 :color "#393635" :drawing back)
-                (edge-yz :y 29.5 :z 0 :color "#333131" :drawing rear-wall)
-                (edge-yz :y 29.5 :z 42.1 :color "#3D3A39"
-                    :drawing lid :marking label)
-                (edge-yz :y -29.5 :z 42.1 :color "#393535" :drawing front-wall))))
+                (edge-yz :y 1.45 :z 0 :color "#296A4C")
+                (edge-yz :y depth :z 0 :color "#32845E")
+                (edge-yz :y depth :z height :color "#51B580" :pitch pitch
+                    :drawing (("#20563E" (hole (* 0.38 pitch) (list (* 0.5 pitch) 4)))
+                        ("#A1A7A2" (hole (* 0.31 pitch) (list (* 0.5 pitch) 4)))))
+                (edge-yz :y 0.8 :z height :color "#5EBC8E")
+                (edge-yz :y 0 :z (- height 0.8) :color "#409E70"
+                    :pitch pitch :drawing (port pitch))
+                (edge-yz :y 0 :z (- height 9) :color "#256748")
+                (edge-yz :y 1.45 :z (- height 9) :color "#307F59"))))
+
+    (def (large x n)
+        (place-part :solid (terminal n 5.08 12.598 29.1) :x x :y 12.05 :z 8.6))
+    (def (small x n)
+        (place-part :solid (terminal n 3.81 10.5 21.7) :x x :y 13.455 :z 8.6))
+
+    (def terminals (assemble-parts
+        (large -63.94 4) (large 14.58 3) (large 32.58 3) (large 50.58 3)
+        (small -39.875 6) (small -14.575 6) (small 66.89 3)
+        (place-part :solid (extrude-z :height 29.1 :color "#348860" :top "#51B580"
+            :outline ((-90.048 -5.1) (-77.45 -5.1) (-77.45 5.06) (-90.048 5.06))) :z 8.6)
+        (place-part :solid (extrude-z :height 21.7 :color "#348860" :top "#51B580"
+            :outline ((79.455 -8) (89.955 -8) (89.955 8.03) (79.455 8.03))) :z 8.6)))
+
+    (def side
+        (extrude-z :height 33 :color "#343132"
+            :outline ((92.5 -28.83) (93.536 -28.036) (94.33 -27) (94.83 -25.794)
+                (95 -24.5) (95 24.5) (94.83 25.794) (94.33 27)
+                (93.536 28.036) (92.5 28.83) (92.5 27.8) (93.3 24.5)
+                (93.3 -24.5) (92.5 -27.8))))
+
+    (def wall
+        (extrude-z :height 33 :color "#393535" :bottom "#433F3E"
+            :outline ((-92.5 -28.83) (-91.294 -29.33) (-90 -29.5)
+                (90 -29.5) (91.294 -29.33) (92.5 -28.83) (92.5 -27.8) (-92.5 -27.8))))
+
+    (def lip
+        (extrude-x :width 150 :color "#262324"
+            :profile (
+                (edge-yz :y -27.8 :z 7.1 :color "#403D3C")
+                (edge-yz :y -26.4 :z 7.1 :color "#252324")
+                (edge-yz :y -26.4 :z 10.7 :color "#242122")
+                (edge-yz :y -27.8 :z 12.1 :color "#211F20"))))
+
+    (def post (assemble-parts
+        (place-part :solid (sleeve 3.9 0.9 10.6 "#221F20" "#151415") :z 7)
+        (place-part :solid (sleeve 3.9 1.65 8.5 "#171617" "#211F20") :z 17.6)
+        (place-part :solid (sleeve 3.9 3.3 14 "#121113" "#2A2728") :z 26.1)))
+
+    (def lid
+        (extrude-z :height 2 :outline perimeter :holes (map (hole 3.3) corners)
+            :color "#393535" :bottom "#1D1B1C" :top "#3D3A39" :marking label))
+
+    (def mix-h (assemble-parts
+        base (place-part :solid rim :z 2.5)
+        (place-at spacer 2.5 mounts)
+        (place-part :solid board :z 7) terminals
+        (place-part :solid side :z 7.1) (place-part :solid side :reverse true :z 7.1)
+        (place-part :solid wall :z 7.1) (place-part :solid wall :reverse true :z 7.1)
+        lip
+        (place-at post 0 corners)
+        (place-part :solid lid :z 40.1)))
 )
