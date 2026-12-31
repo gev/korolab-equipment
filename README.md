@@ -106,6 +106,26 @@ The first argument sets the anodized aluminum color. Use `at-silver`, `at-black`
 
 The key outlines and strip locations follow the 2AT, 4AT and 6AT STL assemblies. The engraved symbols expose bare aluminum through a 0.06 mm layer chosen for visualization. The 4ATD layout uses the outer rows of the 6AT and the supplied front view. A single 100 × 32 mm black glass display replaces the middle keys. Its temperature and status graphics come from the Glass 4GD and keep their original colors in both themes.
 
+## Wall outlets
+
+Each model has a 100 × 100 mm anodized aluminum face, a graphite plastic mounting plate and a recessed rear housing. The 4 mm face, 95 mm mounting plate, 69 mm rear housing and overall depths are estimates from the supplied views. The rear surface is plain because the views show only the front and sides.
+
+| Model | Module | Value | Approximate depth | Front |
+| --- | --- | --- | ---: | --- |
+| Ethernet | `sockets.ethernet` | `ethernet` | 34 mm | Four RJ45 sockets with copper contacts and indicator pairs |
+| C13 | `sockets.c13` | `c13` | 41 mm | Four recessed three-slot inserts |
+| Schuko | `sockets.schuko` | `schuko` | 57 mm | Round well with two pin holes |
+| USB | `sockets.usb` | `usb` | 57 mm | The same Schuko well with a USB-C port above and below |
+
+Flutter uses the AT face color for the current theme. Standalone values and catalog exports default to black. Each module also exports a constructor that accepts a face color. The inserts retain their own materials.
+
+```glue
+(import sockets.usb)
+(import components.housing)
+
+(def example (usb-with-color silver-color))
+```
+
 ## Dimensions and colors
 
 The DIN dimensions come from the Relay12, DIM12 and MIX12_6 v16, LED12 and SRV v17, and Hub4 v18 STL assemblies. Sensor profiles come from the Doppler, Doppler5 and LKG STL assemblies. All distances are in millimeters. The origin is centered in the rear bounding plane. X runs to the right, Y points up and Z points toward the viewer.

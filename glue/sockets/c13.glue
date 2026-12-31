@@ -1,0 +1,39 @@
+(module sockets.c13
+    (export c13 c13-with-color)
+
+    (import components.housing)
+    (import sockets.body)
+    (import switches.geometry)
+
+    (def (symmetric upper)
+        (def (flip p) (list (head p) (- 0 (head (tail p)))))
+        (concat upper (reverse (map flip upper))))
+
+    (def opening (symmetric (
+        (-10.75 9.25) (-10.6 9.6) (-5.6 14.6) (-5.25 14.75)
+        (6.75 14.75) (8.28 14.45) (9.58 13.58) (10.45 12.28) (10.75 10.75))))
+    (def well (symmetric (
+        (-10.25 9) (-5 14.25) (6.75 14.25) (8.09 13.98)
+        (9.22 13.22) (9.98 12.09) (10.25 10.75))))
+    (def core (symmetric (
+        (-7 7.6) (-3.65 10.95) (-3.35 11.1) (4.9 11.1)
+        (5.7 10.94) (6.38 10.48) (6.84 9.8) (7 9))))
+    (def slot ((-2.8 -1.4) (2.8 -1.4) (2.8 1.4) (-2.8 1.4)))
+    (def blades ((move 1.2 8 slot) (move -1.45 0 slot) (move 1.2 -8 slot)))
+
+    (def insert (assemble-parts
+        (place-part :z -16 :solid
+            (extrude-z :height 1 :outline opening :color "#121215" :material "plastic"))
+        (place-part :z -15 :solid
+            (extrude-z :height 14.5 :outline opening :holes (list well)
+                :color "#282729" :material "plastic"))
+        (place-part :z -15 :solid
+            (extrude-z :height 14 :outline core :holes blades
+                :color "#363436" :top "#444243" :material "plastic"))))
+
+    (def (c13-with-color color)
+        (socket-body 41 color (four-openings 13.25 17.25 opening)
+            (four-inserts 13.25 17.25 insert)))
+
+    (def c13 (c13-with-color black-color))
+)

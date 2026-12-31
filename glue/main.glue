@@ -16,13 +16,21 @@
             :child (scene-3d :solid item.solid :yaw 26 :pitch 32
                 :distance 6.2 :center-y 0.39)))
 
-    (def (tile item content active)
-        (choice-chip
-            :label content
-            :choice-chip-selected (== active item.name)
-            :choice-chip-on-selected (\ (_) (write selected item.name))))
+    (def (tile style item content active)
+        (def chosen (== active item.name))
+        (card
+            :margin (edge-insets-all 0)
+            :clip-behavior clip.anti-alias
+            :elevation 0
+            :color (if chosen style.highlight style.background)
+            :shape (if (== chosen false) style.frame)
+            :child (ink-well
+                :on-tap (\ () (write selected item.name))
+                :child (padding
+                    :padding (edge-insets-symmetric :horizontal 16 :vertical 8)
+                    :child content))))
 
-    (def (preview item)
+    (def (preview style item)
         (def front (padding
             :padding (edge-insets-symmetric :horizontal 0 :vertical 6)
             :child (sized-box :width 120 :height 90
@@ -31,10 +39,19 @@
         (def content (column
             :main-axis-size main-axis-size.min
             :spacing 6
-            :children (list front (text :text item.name))))
-        (listen (tile item content) selected))
+            :children (list front (text :text item.name :style style.label))))
+        (listen (tile style item content) selected))
 
     (def (strip items)
+        (def theme current-theme)
+        (def scheme theme.color-scheme)
+        (def style (
+            :background (scheme.surface.with :a 0.3)
+            :highlight (scheme.secondary-container.with :a 0.7)
+            :label theme.text-theme.label-large
+            :frame (border-rounded-rectangle
+                :border-radius (border-radius-circular 12)
+                :side (border-side :color (scheme.on-surface.with :a 0.32) :width 0.75))))
         (center
             :child (single-child-scroll-view
                 :scroll-direction axis.horizontal
@@ -42,7 +59,7 @@
                 :padding (edge-insets-symmetric :horizontal 20 :vertical 14)
                 :child (row
                     :spacing 12 :main-axis-size main-axis-size.min
-                    :children (map preview items)))))
+                    :children (map (preview style) items)))))
 
     (def (screen args)
         (def items (if (== current-theme.color-scheme.brightness brightness.dark)

@@ -16,6 +16,10 @@
     (import switches.glass)
     (import switches.at)
     (import switches.smart)
+    (import sockets.ethernet)
+    (import sockets.c13)
+    (import sockets.schuko)
+    (import sockets.usb)
 
     (def equipment (
         (:name "DIM12" :solid dim12)
@@ -44,6 +48,10 @@
             (:name "Smart 4AT" :solid (smart bottom (at-4 at-color at-light)))
             (:name "Smart 4ATD" :solid (smart bottom (at-4d at-color at-light)))
             (:name "Smart 6AT" :solid (smart bottom (at-6 at-color at-light)))
+            (:name "Ethernet" :solid (ethernet-with-color at-color))
+            (:name "C13" :solid (c13-with-color at-color))
+            (:name "Schuko" :solid (schuko-with-color at-color))
+            (:name "USB" :solid (usb-with-color at-color))
         )))
 
     (def (models-with-colors glass-color at-color backlight)

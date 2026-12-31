@@ -1,10 +1,9 @@
 (module components.rj45
-    (export rj45 rj45-socket)
+    (export rj45 rj45-socket rj45-vertical)
 
     (import components.terminal)
 
-    (def (rj45 x y)
-        (def (p u v) (list (+ x u) (+ y v)))
+    (def (jack p)
         (def (rect left top right bottom)
             ((p left top) (p right top) (p right bottom) (p left bottom)))
         (def (pin i)
@@ -24,6 +23,13 @@
                     :relief (map pin (0 1 2 3 4 5 6 7)))
                 (:outline (rect 0.4 1.8 4.1 3.4) :depth 0 :color "#FDFD9B")
                 (:outline (rect 10.9 1.8 14.6 3.4) :depth 0 :color "#9AFD9A")))))
+
+    (def (rj45 x y)
+        (def (p u v) (list (+ x u) (+ y v)))
+        (jack p))
+
+    (def (vertical u v) (list (+ 0.1 (* 0.8 v)) (- 12.1 (* 0.8 u))))
+    (def rj45-vertical (jack vertical))
 
     (def (shell ink wall material x0 x1 y0 y1 z0 z1)
         (place-part :x (* 0.5 (+ x0 x1)) :solid

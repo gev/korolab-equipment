@@ -1,7 +1,8 @@
 (module components.housing
-    (export housing-color housing-material silver-color)
+    (export housing-color housing-material black-color silver-color)
 
     (def housing-color "#444343")
     (def housing-material "plastic")
+    (def black-color "#14191D")
     (def silver-color "#C3C7C9")
 )

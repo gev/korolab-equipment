@@ -1,0 +1,20 @@
+(module sockets.ethernet
+    (export ethernet ethernet-with-color)
+
+    (import components.rj45)
+    (import components.housing)
+    (import sockets.body)
+
+    (def outline ((-5.1 -6.1) (5.1 -6.1) (5.1 6.1) (-5.1 6.1)))
+    (def jack (extrude-x :width 10.2 :color "#27282A"
+        :profile (
+            (edge-yz :y -6.1 :z -11 :color "#27282A")
+            (edge-yz :y 6.1 :z -11 :color "#27282A")
+            (edge-yz :y 6.1 :z -0.15 :color "#9A9D9F" :relief rj45-vertical)
+            (edge-yz :y -6.1 :z -0.15 :color "#27282A"))))
+
+    (def (ethernet-with-color color)
+        (socket-body 34 color (four-openings 17 17 outline) (four-inserts 17 17 jack)))
+
+    (def ethernet (ethernet-with-color black-color))
+)

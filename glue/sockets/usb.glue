@@ -1,0 +1,37 @@
+(module sockets.usb
+    (export usb usb-with-color)
+
+    (import components.housing)
+    (import sockets.body)
+    (import sockets.schuko)
+    (import switches.geometry)
+
+    (def (port half radius)
+        (def (end a b) (list (+ half (* a radius)) (* b radius)))
+        (def right (
+            (end 0 -1) (end 0.383 -0.924) (end 0.707 -0.707) (end 0.924 -0.383)
+            (end 1 0) (end 0.924 0.383) (end 0.707 0.707) (end 0.383 0.924) (end 0 1)))
+        (concat right (map quarter (map quarter right))))
+
+    (def socket (port 2.85 1.55))
+    (def mouth (port 2.85 1.27))
+    (def tongue ((-2.95 -0.31) (2.95 -0.31) (2.95 0.31) (-2.95 0.31)))
+    (def usb-c (assemble-parts
+        (place-part :z -9 :solid
+            (extrude-z :height 1 :outline socket :color "#101012" :material "plastic"))
+        (place-part :z -8 :solid
+            (extrude-z :height 7.7 :outline socket :holes (list mouth)
+                :color "#71757B" :material "steel"))
+        (place-part :z -8 :solid
+            (extrude-z :height 6 :outline tongue
+                :color "#262628" :top "#85898E" :material "plastic" :top-material "steel"))))
+
+    (def (usb-with-color color)
+        (socket-body 57 color
+            (list opening (move 0 29 socket) (move 0 -29 socket))
+            (assemble-parts cup
+                (place-part :solid usb-c :y 29)
+                (place-part :solid usb-c :y -29))))
+
+    (def usb (usb-with-color black-color))
+)

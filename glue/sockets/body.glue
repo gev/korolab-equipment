@@ -1,0 +1,35 @@
+(module sockets.body
+    (export socket-body four-openings four-inserts)
+
+    (import components.housing)
+    (import switches.geometry)
+
+    (def rear (rounded-square 34.5 4))
+    (def mount (rounded-square 47.5 1.8))
+    (def plate (rounded-square 50 2))
+
+    (def (socket-body depth color holes inserts)
+        (def (shell outline height)
+            (extrude-z :height height :outline outline :holes holes
+                :color housing-color :material housing-material))
+        (assemble-parts
+            (extrude-z :height 2 :outline rear :color housing-color :material housing-material)
+            (place-part :z 2 :solid (shell rear (- depth 15)))
+            (place-part :z (- depth 13) :solid (shell mount 9))
+            (place-part :z (- depth 4) :solid
+                (extrude-z :height 4 :outline plate :holes holes
+                    :color color :material "anodized-aluminum"))
+            (place-part :z depth :solid inserts)))
+
+    (def (four-openings x y opening)
+        (def (turn p) (quarter (quarter p)))
+        (def other (map turn opening))
+        ((move (- 0 x) y opening) (move (- 0 x) (- 0 y) opening)
+         (move x y other) (move x (- 0 y) other)))
+
+    (def (four-inserts x y insert)
+        (def pair (assemble-parts
+            (place-part :solid insert :x (- 0 x) :y y)
+            (place-part :solid insert :x (- 0 x) :y (- 0 y))))
+        (assemble-parts pair (place-part :solid pair :reverse true)))
+)

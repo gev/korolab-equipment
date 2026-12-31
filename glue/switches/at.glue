@@ -9,7 +9,7 @@
     (import switches.glass.icons)
 
     (def at-silver silver-color)
-    (def at-black "#14191D")
+    (def at-black black-color)
     (def at-gray "#A5AEB2")
     (def at-blue "#487C97")
 
